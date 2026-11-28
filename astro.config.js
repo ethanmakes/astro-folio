@@ -48,7 +48,7 @@ export default defineConfig({
         rehypeHeadingIds,
         rehypeKatex,
         [rehypeLink, { base: BASE }],
-        rehypeImage,
+        [rehypeImage, { base: BASE }],
         rehypeHeading,
         rehypeCodeBlock,
         rehypeCodeHighlight,
