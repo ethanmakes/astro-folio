@@ -10,8 +10,11 @@ function getContainer() {
     container = document.createElement('div')
     container.id = 'toast-container'
     container.className = 'fixed bottom-4 right-4 z-[9999] flex flex-col items-end gap-2'
-    document.body.appendChild(container)
   }
+  // modal <dialog>（showModal）渲染在浏览器顶层（top layer），z-index 再高也盖不过它的遮罩；
+  // 有弹窗打开时把容器挂进弹窗内部，toast 才能显示在遮罩之上。
+  const host = document.querySelector('dialog[open]') ?? document.body
+  if (container.parentElement !== host) host.appendChild(container)
   return container
 }
 
