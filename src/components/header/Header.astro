@@ -9,14 +9,13 @@
 //   下滑越过 60px 后与文章 meta 互换；旧版上滑浮动胶囊菜单已删除，全站只剩这一套导航逻辑
 // 2026-12-01 移动端导航重构（抽屉删除）：
 // - 品牌改居左（与桌面统一）：头像 + 站点字标；meta 态时品牌区在移动端收起让位标题
-// - 右侧动作区全裸图标（去圆底毛玻璃）：主题、搜索、汉堡
-// - 主题切换常驻顶栏：移动端 ThemeCycler 单图标三态轮换，桌面端 ThemeSwitch 分段滑块，
-//   共用同一套三态逻辑（utils/theme）
+// - 右侧动作区全裸图标（去圆底毛玻璃，桌面端 2026-12-01 同步去圆）：主题、搜索、汉堡
+// - 主题切换常驻顶栏且全站唯一控件：ThemeCycler 单图标三态轮换（utils/theme 三态逻辑），
+//   原桌面分段滑块 ThemeSwitch 已删除
 // - 汉堡为自绘三线，点击 morph 成 X 兼作关闭键；菜单改为整幅面板：
 //   居中大字、当前页 accent 色 + 加粗 + 下划线，面板只放导航
 import { menus, author, site } from '@/config.json'
 import SearchPanel from './SearchPanel.astro'
-import ThemeSwitch from './ThemeSwitch.astro'
 import ThemeCycler from './ThemeCycler.astro'
 import { withBase } from '@/utils/url'
 
@@ -106,15 +105,10 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
       }
     </div>
     <div class="flex items-center justify-center md:justify-end gap-0.5 md:gap-3">
-      <div class="md:hidden">
-        <ThemeCycler />
-      </div>
-      <div class="hidden md:block">
-        <ThemeSwitch />
-      </div>
+      <ThemeCycler />
       <button
         id="search-open"
-        class="size-10 md:size-11 flex items-center justify-center text-[19px] md:text-lg md:rounded-full md:shadow-lg md:shadow-zinc-800/5 md:border md:border-primary md:bg-white/50 md:dark:bg-zinc-800/50 md:backdrop-blur"
+        class="size-10 md:size-11 flex items-center justify-center text-[19px] md:text-lg hover:text-accent transition-colors"
         type="button"
         aria-label="Search"
       >
