@@ -1,8 +1,8 @@
 ---
-// 三档主题切换（light/system/dark），从页脚移入顶栏：
-// - 桌面端渲染在顶栏右侧（搜索按钮旁）；移动端渲染在抽屉顶部。两处实例共存，
-//   脚本按 .theme-switch class 绑定全部实例，点击任一处都会同步所有滑块位置。
-// 行为不变：滑块位移 4/36/68px；localStorage key 沿用 gyoza-theme；
+// 三档主题切换（light/system/dark）的桌面形态：分段滑块，渲染在顶栏右侧
+// （搜索按钮旁）。移动端不用这个大控件，改用 ThemeCycler 单图标轮换；
+// 两者共用 utils/theme 的 applyThemeMode（同一存储、同一状态），
+// 滑块位移 4/36/68px；localStorage key 沿用 gyoza-theme；
 // system 档跟随系统主题变化（原 ThemeProvider 逻辑合并到此处脚本）。
 ---
 
@@ -41,21 +41,7 @@
 </div>
 
 <script>
-  import { changePageTheme, getLocalTheme, getSystemTheme, setLocalTheme } from '@/utils/theme'
-
-  const POSITIONS: Record<string, number> = { light: 4, system: 36, dark: 68 }
-
-  function applyTheme(theme: string) {
-    setLocalTheme(theme)
-    if (theme === 'system') {
-      changePageTheme(getSystemTheme())
-    } else {
-      changePageTheme(theme)
-    }
-    document.querySelectorAll<HTMLElement>('.theme-switch-thumb').forEach((thumb) => {
-      thumb.style.transform = `translateX(${POSITIONS[theme] ?? 36}px)`
-    })
-  }
+  import { applyThemeMode, changePageTheme, getLocalTheme } from '@/utils/theme'
 
   function initThemeSwitch() {
     document.querySelectorAll<HTMLElement>('.theme-switch').forEach((root) => {
@@ -64,11 +50,11 @@
       root.querySelectorAll<HTMLButtonElement>('[data-theme-value]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const value = btn.dataset.themeValue
-          if (value) applyTheme(value)
+          if (value) applyThemeMode(value)
         })
       })
     })
-    applyTheme(getLocalTheme())
+    applyThemeMode(getLocalTheme())
   }
 
   const w = window

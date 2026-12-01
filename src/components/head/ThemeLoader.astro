@@ -12,6 +12,7 @@
 
   function load() {
     const localTheme = getLocalTheme()
+    document.documentElement.setAttribute('data-theme-mode', localTheme)
     const systemTheme = getSystemTheme()
     if (localTheme === 'system') {
       changePageTheme(systemTheme)

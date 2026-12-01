@@ -52,6 +52,7 @@ declare global {
     /* 以下为各组件「全局监听只绑定一次」的守卫标志 */
     __searchHotkeyBound?: boolean
     __headerScrollBound?: boolean
+    __menuEscBound?: boolean
     __themeMediaBound?: boolean
     __tocScrollBound?: boolean
     __readingProgressBound?: boolean

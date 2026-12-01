@@ -1,0 +1,60 @@
+---
+// 移动端主题切换：单图标三态轮换（light → system → dark → light）。
+// 顶栏只放得下一个键位，桌面分段滑块塞不进来，故把同一套三态逻辑
+// （utils/theme 的 applyThemeMode，与 ThemeSwitch 共用存储与状态）
+// 压成一个键：图标显示当前档位，点击进下一档。
+// 图标显隐由 <html data-theme-mode> 驱动（ThemeLoader 首屏即写入，
+// applyThemeMode 每次切换时同步），哪支图标可见全由 CSS 决定。
+---
+
+<button
+  class="theme-cycler size-10 flex items-center justify-center text-[19px]"
+  type="button"
+  aria-label="切换主题（浅色 / 跟随系统 / 深色，轮换）"
+>
+  <i class="iconfont icon-sun tc-icon tc-light" aria-hidden="true"></i>
+  <i class="iconfont icon-computer tc-icon tc-system" aria-hidden="true"></i>
+  <i class="iconfont icon-moon tc-icon tc-dark" aria-hidden="true"></i>
+</button>
+
+<style is:global>
+  .theme-cycler .tc-icon {
+    display: none;
+  }
+  :root[data-theme-mode='light'] .theme-cycler .tc-light {
+    display: block;
+  }
+  :root[data-theme-mode='system'] .theme-cycler .tc-system {
+    display: block;
+  }
+  :root[data-theme-mode='dark'] .theme-cycler .tc-dark {
+    display: block;
+  }
+  /* data-theme-mode 尚未写入的瞬间（脚本未跑）先显示 system 图标，
+     与默认档位一致，避免空白 */
+  :root:not([data-theme-mode]) .theme-cycler .tc-system {
+    display: block;
+  }
+</style>
+
+<script>
+  import { applyThemeMode, getLocalTheme } from '@/utils/theme'
+
+  const ORDER = ['light', 'system', 'dark']
+
+  function initThemeCycler() {
+    document.querySelectorAll<HTMLButtonElement>('.theme-cycler').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return
+      btn.dataset.bound = 'true'
+      btn.addEventListener('click', () => {
+        const current = getLocalTheme()
+        const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]
+        applyThemeMode(next)
+      })
+    })
+    applyThemeMode(getLocalTheme())
+  }
+
+  document.addEventListener('astro:page-load', initThemeCycler)
+  initThemeCycler()
+</script>
