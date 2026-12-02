@@ -4,8 +4,12 @@
 // 文章级开关仍由 frontmatter 的 comments 字段控制（见 pages/posts/[...slug].astro）。
 // 深/浅色跟随站点的 <html data-theme>：加载时按当前值，切换时 postMessage 同步给 iframe。
 import { comments } from '@/config.json'
+import { withBase } from '@/utils/url'
 
 const giscus = comments.giscus
+// 自定义主题：按 Folio 色板改过的 giscus 官方主题（public/giscus/*.css），深浅各一份。
+const themeLightUrl = new URL(withBase('/giscus/folio-light.css'), Astro.url).href
+const themeDarkUrl = new URL(withBase('/giscus/folio-dark.css'), Astro.url).href
 const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.categoryId
 ---
 
@@ -20,10 +24,14 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         repoId: giscus.repoId,
         category: giscus.category,
         categoryId: giscus.categoryId,
+        themeLightUrl,
+        themeDarkUrl,
       }}
     >
       function giscusTheme() {
-        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+        return document.documentElement.getAttribute('data-theme') === 'dark'
+          ? themeDarkUrl
+          : themeLightUrl
       }
 
       function loadGiscus() {
@@ -64,6 +72,9 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
           attributes: true,
           attributeFilter: ['data-theme'],
         })
+        // iframe 就绪前发出的同步消息会丢，补两次延迟重发兜底
+        window.addEventListener('load', () => setTimeout(syncGiscusTheme, 800))
+        setTimeout(syncGiscusTheme, 2500)
       }
 
       document.addEventListener('astro:page-load', loadGiscus)
