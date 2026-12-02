@@ -37,6 +37,7 @@ astro-folio 是在 astro-gyoza 基础上的一次全面重构：技术栈升级�
 - ✅ 文章图片灯箱（点击放大，支持左右切换与键盘导航）
 - ✅ 文章系列：frontmatter 用 `series` / `seriesOrder` 组织，文末自动生成系列目录
 - ✅ 搜索面板：居中弹窗，跟随站点配色与夜间模式，支持 ↑↓ 选择、Enter 打开、Ctrl/⌘+K 唤起
+- ✅ 评论（giscus）：零后端，评论存放在仓库的 GitHub Discussions 里；自带与 Folio 色板配套的主题，跟随站点深浅色即时变色（纯 CSS，不重载）
 - ✅ 部署地址单点配置：只改 `src/config.json` 的 `site.url`，域名与子路径由构建自动拆分
 - ✅ 纯 Astro + 原生 JS，无 React 运行时；TypeScript 类型完备（astro check 零错误）
 - ✅ Lighthouse 跑分：无障碍 100 · 最佳实践 100 · SEO 100（[在线 PageSpeed 检测](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fethanmakes.github.io%2Fastro-folio%2F)）
@@ -61,6 +62,28 @@ pnpm dev
 ## 📦 部署
 
 仓库自带 GitHub Pages 工作流：把 `src/config.json` 的 `site.url` 改为你的 Pages 地址，在仓库 Settings → Pages 里将 Source 设为 GitHub Actions，之后每次推送到 `main` 分支都会自动构建并发布。也可以部署到 Vercel / Netlify 等平台：构建命令 `pnpm build`，输出目录 `dist`。
+
+## 💬 评论
+
+评论由 [giscus](https://giscus.app) 提供：没有后端、没有数据库，每条评论就是你自己仓库里的一条 GitHub Discussion。开通步骤：
+
+1. 在仓库设置里开启 **Discussions**，并新建一个评论分类（用公告类 Announcement 即可）。
+2. 给仓库安装 [giscus 应用](https://github.com/apps/giscus)。
+3. 打开 [giscus.app](https://giscus.app) 填入你的仓库，把它给出的 `repo`、`repoId`、`category`、`categoryId` 四个值填进 `src/config.json` 的 `comments` 段，并把 `comments.enable` 设为 `true`。
+
+```json
+"comments": {
+  "enable": true,
+  "giscus": {
+    "repo": "you/your-repo",
+    "repoId": "...",
+    "category": "Comments",
+    "categoryId": "..."
+  }
+}
+```
+
+单篇文章可用 frontmatter 的 `comments: false` 关掉评论区。评论框自带一份按 Folio 色板改过的主题（`public/giscus/folio-auto.css`），通过 CSS 的 `color-scheme` 机制跟随站点深浅色：切换主题时原地变色，不重载、不闪烁。
 
 ## 🚀 Project Structure
 
@@ -100,7 +123,7 @@ pnpm dev
 - 页面切换改用 Astro 内置 View Transitions（原 @swup/astro 移除）
 - toast 改为自写轻量实现（原 react-toastify 移除）
 - 分享二维码改为构建期静态生成（原 qrcode.react 移除）
-- 移除 Waline 评论（需单独部署服务端，与纯静态方案冲突；文章 `comments` 字段保留，将来可接 giscus 等零后端方案）
+- 移除 Waline 评论（需单独部署服务端，与纯静态方案冲突）；改接 giscus 零后端评论（见上文 💬 评论），文章 `comments` 字段保持不变
 - 文章 `category` 正式确立为一等字段，与 `tags` 并存（缺失时默认「未分类」）
 
 原版小功能全部保留：特殊日期变灰、404 手电筒、运行天数、全站字数统计、归档页年度/今日进度、文章过期提示、相对时间显示、pagefind 全文搜索、夜间模式。

@@ -37,6 +37,7 @@ Folio is a thorough rebuild of astro-gyoza: the stack moves to Astro 7 + Tailwin
 - ✅ Image lightbox for post images (click to zoom, with arrow and keyboard navigation)
 - ✅ Post series: organize posts with `series` / `seriesOrder` frontmatter and get a series index at the end of each post
 - ✅ Search panel: a centered dialog that follows the site palette and dark mode, with ↑↓ selection, Enter to open, and a Ctrl/⌘+K shortcut (pagefind)
+- ✅ Comments powered by [giscus](https://giscus.app): zero-backend — comments live in your repo's GitHub Discussions, with a bundled Folio-palette theme that follows dark/light mode instantly (pure CSS, no reload)
 - ✅ Single-point deploy URL: set `site.url` in `src/config.json` only — origin and subpath are split automatically at build time
 - ✅ Pure Astro + vanilla JS, no React runtime; full TypeScript types (astro check passes with zero errors)
 - ✅ Lighthouse scores: Accessibility 100 · Best Practices 100 · SEO 100 ([run PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fethanmakes.github.io%2Fastro-folio%2F))
@@ -61,6 +62,28 @@ Site configuration lives in `src/config.json`. Start by setting `site.url` to yo
 ## 📦 Deployment
 
 A GitHub Pages workflow ships with the repo: set `site.url` in `src/config.json` to your Pages address, set the Pages Source to GitHub Actions under Settings → Pages, and every push to `main` will build and publish automatically. Vercel / Netlify and similar platforms work too: build command `pnpm build`, output directory `dist`.
+
+## 💬 Comments
+
+Comments are powered by [giscus](https://giscus.app) — no backend, no database: every comment is a GitHub Discussion in your own repository. To turn them on:
+
+1. Enable **Discussions** in your repository settings and create a category for comments (an announcement category works well).
+2. Install the [giscus app](https://github.com/apps/giscus) on the repository.
+3. Open [giscus.app](https://giscus.app), enter your repository, and copy the `repo`, `repoId`, `category` and `categoryId` values it gives you into the `comments` block of `src/config.json`, then set `comments.enable` to `true`.
+
+```json
+"comments": {
+  "enable": true,
+  "giscus": {
+    "repo": "you/your-repo",
+    "repoId": "...",
+    "category": "Comments",
+    "categoryId": "..."
+  }
+}
+```
+
+Per-post control stays in frontmatter: `comments: false` hides the section on that post. The widget ships with a custom theme (`public/giscus/folio-auto.css`) recolored to the Folio palette; it follows the site's dark/light mode through the CSS `color-scheme` mechanism, so toggling the site theme recolors the widget in place — no reload, no flash.
 
 ## 🚀 Project Structure
 
@@ -100,7 +123,7 @@ A GitHub Pages workflow ships with the repo: set `site.url` in `src/config.json`
 - Page transitions now use Astro's built-in View Transitions (@swup/astro removed)
 - Toast is now a small hand-written implementation (react-toastify removed)
 - The share QR code is generated statically at build time (qrcode.react removed)
-- Waline comments removed (it requires a separately deployed server, which conflicts with the pure-static approach; the `comments` frontmatter field is kept, so zero-backend options such as giscus can be wired up later)
+- Waline comments removed (it requires a separately deployed server, which conflicts with the pure-static approach); comments are now provided by giscus instead — zero-backend, keeping the same `comments` frontmatter field (see 💬 Comments above)
 - `category` is now a first-class frontmatter field alongside `tags` (defaults to "Uncategorized" when omitted)
 
 All of the original small features are kept: memorial-day grayscale, the 404 flashlight, the site running-days counter, total word count, archive year/today progress, stale-post notice, relative timestamps, pagefind full-text search, and dark mode.
