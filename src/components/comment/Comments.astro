@@ -2,14 +2,15 @@
 // 评论：giscus（零后端，评论数据存放在仓库的 GitHub Discussions 里）。
 // 开关与参数走 src/config.json 的 comments 段：enable=true 且 repoId/categoryId 非空才渲染；
 // 文章级开关仍由 frontmatter 的 comments 字段控制（见 pages/posts/[...slug].astro）。
-// 深/浅色跟随站点的 <html data-theme>：加载时按当前值，切换时 postMessage 同步给 iframe。
+// 主题：单份合并样式 folio-auto.css（浅色打底，深色走 prefers-color-scheme 媒体查询）。
+// 站点经下方全局样式把 <html data-theme> 映射为 color-scheme，评论 iframe 内的媒体查询
+// 随之翻转，切换主题时评论框纯 CSS 变色：不发消息、不换样式文件、不重载。
 import { comments } from '@/config.json'
 import { withBase } from '@/utils/url'
 
 const giscus = comments.giscus
-// 自定义主题：按 Folio 色板改过的 giscus 官方主题（public/giscus/*.css），深浅各一份。
-const themeLightUrl = new URL(withBase('/giscus/folio-light-v2.css'), Astro.url).href
-const themeDarkUrl = new URL(withBase('/giscus/folio-dark-v2.css'), Astro.url).href
+// 自定义主题：按 Folio 色板改过的 giscus 官方主题（public/giscus/folio-auto.css），深浅合一。
+const themeUrl = new URL(withBase('/giscus/folio-auto.css'), Astro.url).href
 const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.categoryId
 ---
 
@@ -18,22 +19,30 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
     <section class="mt-12" aria-label="评论">
       <div id="giscus-container" />
     </section>
+    <style is:global>
+      /* 把站点明暗传给评论 iframe：color-scheme 决定 iframe 内 prefers-color-scheme 的取值 */
+      html[data-theme='light'] {
+        color-scheme: light;
+      }
+      html[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      html[data-theme='light'] .giscus-frame {
+        color-scheme: light;
+      }
+      html[data-theme='dark'] .giscus-frame {
+        color-scheme: dark;
+      }
+    </style>
     <script
       define:vars={{
         repo: giscus.repo,
         repoId: giscus.repoId,
         category: giscus.category,
         categoryId: giscus.categoryId,
-        themeLightUrl,
-        themeDarkUrl,
+        themeUrl,
       }}
     >
-      function giscusTheme() {
-        return document.documentElement.getAttribute('data-theme') === 'dark'
-          ? themeDarkUrl
-          : themeLightUrl
-      }
-
       function loadGiscus() {
         const container = document.getElementById('giscus-container')
         if (!container || container.dataset.loaded === 'true') return
@@ -53,30 +62,8 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         script.setAttribute('data-input-position', 'top')
         script.setAttribute('data-lang', 'zh-CN')
         script.setAttribute('data-loading', 'lazy')
-        script.setAttribute('data-theme', giscusTheme())
+        script.setAttribute('data-theme', themeUrl)
         container.appendChild(script)
-      }
-
-      // 主题同步：给 iframe 发 setConfig 消息换主题文件，不重载
-      // （自定义主题 URL 经隔离页实测可被 setConfig 切换，2026-12-02）。
-      function syncGiscusTheme() {
-        const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
-        iframe?.contentWindow?.postMessage(
-          { giscus: { setConfig: { theme: giscusTheme() } } },
-          'https://giscus.app',
-        )
-      }
-
-      const gw = window
-      if (!gw.__giscusThemeBound) {
-        gw.__giscusThemeBound = true
-        new MutationObserver(syncGiscusTheme).observe(document.documentElement, {
-          attributes: true,
-          attributeFilter: ['data-theme'],
-        })
-        // iframe 就绪前发出的同步消息会丢，补两次延迟重发兜底
-        window.addEventListener('load', () => setTimeout(syncGiscusTheme, 800))
-        setTimeout(syncGiscusTheme, 2500)
       }
 
       document.addEventListener('astro:page-load', loadGiscus)
