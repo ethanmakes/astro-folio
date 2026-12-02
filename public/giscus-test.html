@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>giscus sync test</title></head>
+<body style="background:#888;font-family:sans-serif">
+<p>
+  <button id="btn-url-light">postMessage: URL 浅色</button>
+  <button id="btn-url-dark">postMessage: URL 深色</button>
+  <button id="btn-name-light">postMessage: 名称 light</button>
+  <button id="btn-name-dark">postMessage: 名称 dark</button>
+</p>
+<script src="https://giscus.app/client.js"
+  data-repo="ethanmakes/astro-folio"
+  data-repo-id="R_kgDOV6E3DA"
+  data-category="Comments"
+  data-category-id="DIC_kwDOV6E3DM4DMfLE"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="https://ethanmakes.github.io/astro-folio/giscus/folio-dark.css"
+  data-lang="zh-CN"
+  crossorigin="anonymous"
+  async></script>
+<script>
+  function send(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame')
+    if (!iframe) { alert('no iframe yet'); return }
+    iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app')
+  }
+  document.getElementById('btn-url-light').onclick = function () { send('https://ethanmakes.github.io/astro-folio/giscus/folio-light.css') }
+  document.getElementById('btn-url-dark').onclick = function () { send('https://ethanmakes.github.io/astro-folio/giscus/folio-dark.css') }
+  document.getElementById('btn-name-light').onclick = function () { send('light') }
+  document.getElementById('btn-name-dark').onclick = function () { send('dark') }
+</script>
+</body>
+</html>
