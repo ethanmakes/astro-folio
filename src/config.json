@@ -110,12 +110,12 @@
     }
   },
   "comments": {
-    "enable": false,
+    "enable": true,
     "giscus": {
-      "repo": "",
-      "repoId": "",
-      "category": "",
-      "categoryId": ""
+      "repo": "ethanmakes/astro-folio",
+      "repoId": "R_kgDOV6E3DA",
+      "category": "Comments",
+      "categoryId": "DIC_kwDOV6E3DM4DMfLE"
     }
   }
 }
