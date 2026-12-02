@@ -11,8 +11,8 @@ interface Props {
 const { prev, next, class: className } = Astro.props
 ---
 
-<div class="grid grid-cols-2" class:list={[className]}>
-  <div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4" class:list={[className]}>
+  <div class="min-w-0">
     {
       prev && (
         <a class="flex items-baseline gap-2 hover:text-accent" href={withBase(`/posts/${prev.id}`)}>
@@ -22,7 +22,7 @@ const { prev, next, class: className } = Astro.props
       )
     }
   </div>
-  <div>
+  <div class="min-w-0">
     {
       next && (
         <a

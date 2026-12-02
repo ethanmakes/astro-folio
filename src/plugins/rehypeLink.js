@@ -10,7 +10,7 @@ export function rehypeLink(options = {}) {
     visit(tree, { tagName: 'a' }, (node, index, parent) => {
       const href = node.properties.href
       if (typeof href !== 'string') return
-      const isExternal = href.startsWith('http')
+      const isExternal = /^https?:\/\//i.test(href)
       if (isExternal) {
         node.properties = {
           ...node.properties,

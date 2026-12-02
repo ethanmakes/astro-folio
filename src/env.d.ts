@@ -53,6 +53,7 @@ declare global {
     __searchHotkeyBound?: boolean
     __headerScrollBound?: boolean
     __menuEscBound?: boolean
+    __menuResizeBound?: boolean
     __themeMediaBound?: boolean
     __tocScrollBound?: boolean
     __readingProgressBound?: boolean

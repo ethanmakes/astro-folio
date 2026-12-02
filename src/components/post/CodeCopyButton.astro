@@ -50,30 +50,9 @@
 </style>
 
 <script>
-  const REVERT_MS = 1600
+  import { copyText } from '@/utils/clipboard'
 
-  async function copyText(text: string): Promise<boolean> {
-    try {
-      await navigator.clipboard.writeText(text)
-      return true
-    } catch {
-      // clipboard API 不可用（非安全上下文等）时退回 execCommand
-      const ta = document.createElement('textarea')
-      ta.value = text
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      let ok = false
-      try {
-        ok = document.execCommand('copy')
-      } catch {
-        ok = false
-      }
-      ta.remove()
-      return ok
-    }
-  }
+  const REVERT_MS = 1600
 
   function initCodeCopy() {
     const blocks = document.querySelectorAll<HTMLElement>('#markdown-wrapper .code-block')

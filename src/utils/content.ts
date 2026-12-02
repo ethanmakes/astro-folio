@@ -9,8 +9,8 @@ async function getAllPosts() {
   return allPosts
 }
 
-// 获取所有文章，发布日期升序
-async function getNewestPosts() {
+// 获取所有文章，发布日期升序（最旧在前）
+async function getOldestPosts() {
   const allPosts = await getAllPosts()
 
   return allPosts.sort((a, b) => {
@@ -18,8 +18,8 @@ async function getNewestPosts() {
   })
 }
 
-// 获取所有文章，发布日期降序
-export async function getOldestPosts() {
+// 获取所有文章，发布日期降序（最新在前）
+export async function getNewestPosts() {
   const allPosts = await getAllPosts()
 
   return allPosts.sort((a, b) => {
@@ -59,14 +59,20 @@ export async function getAllPostsWordCount() {
 
 // 转换为 URL 安全的 slug，删除点，空格转为短横线，大写转为小写
 export function slugify(text: string) {
-  return text.replace(/\./g, '').replace(/\s/g, '-').toLowerCase()
+  // 在原有规则（去点、空白转横线、小写）之上，把 URL 保留字符（/ ? # & + \）
+  // 也归一为横线，避免 C#、CI/CD 这类标签生成坏链接；首尾横线去掉。
+  return text
+    .replace(/\./g, '')
+    .replace(/[\s/?#&+\\]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase()
 }
 
 // 获取所有分类
 export async function getAllCategories() {
-  const newestPosts = await getNewestPosts()
+  const oldestPosts = await getOldestPosts()
 
-  const allCategories = newestPosts.reduce<{ slug: string; name: string; count: number }[]>(
+  const allCategories = oldestPosts.reduce<{ slug: string; name: string; count: number }[]>(
     (acc, cur) => {
       if (cur.data.category) {
         const slug = slugify(cur.data.category)
@@ -91,9 +97,9 @@ export async function getAllCategories() {
 
 // 获取所有标签
 export async function getAllTags() {
-  const newestPosts = await getNewestPosts()
+  const oldestPosts = await getOldestPosts()
 
-  const allTags = newestPosts.reduce<{ slug: string; name: string; count: number }[]>(
+  const allTags = oldestPosts.reduce<{ slug: string; name: string; count: number }[]>(
     (acc, cur) => {
       cur.data.tags.forEach((tag) => {
         const slug = slugify(tag)

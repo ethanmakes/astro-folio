@@ -11,6 +11,7 @@ export function remarkEmbed() {
         const id = attributes.id
 
         if (!id) return
+        if (node.name === 'codepen' && !attributes.author) return
 
         data.hName = 'iframe'
         switch (node.name) {
@@ -18,7 +19,7 @@ export function remarkEmbed() {
             data.hProperties = {
               class: 'video',
               title: 'YouTube Video Player',
-              src: `https://www.youtube.com/embed/${id}`,
+              src: `https://www.youtube.com/embed/${encodeURIComponent(id)}`,
               frameBorder: 0,
               allow:
                 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
@@ -30,7 +31,7 @@ export function remarkEmbed() {
             data.hProperties = {
               class: 'video',
               title: 'Bilibili Video Player',
-              src: `//player.bilibili.com/player.html?isOutside=true&bvid=${id}`,
+              src: `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(id)}`,
               frameBorder: 0,
               allowFullScreen: true,
               loading: 'lazy',
@@ -40,7 +41,7 @@ export function remarkEmbed() {
             data.hProperties = {
               class: 'codepen',
               title: 'CodePen Embed',
-              src: `https://codepen.io/${attributes.author}/embed/${id}`,
+              src: `https://codepen.io/${encodeURIComponent(attributes.author)}/embed/${encodeURIComponent(id)}`,
               frameBorder: 0,
               allowFullScreen: true,
               loading: 'lazy',

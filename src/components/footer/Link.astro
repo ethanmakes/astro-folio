@@ -8,7 +8,7 @@ interface Props extends HTMLAttributes<'a'> {
 
 const { href, ...attrs } = Astro.props
 
-const isExternal = href.startsWith('http')
+const isExternal = /^https?:\/\//i.test(href)
 // 站内根相对链接统一补部署 base 前缀（调用方继续写根相对地址）
 const finalHref = isExternal ? href : withBase(href)
 ---

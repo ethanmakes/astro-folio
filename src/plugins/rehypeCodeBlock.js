@@ -10,13 +10,16 @@ export function rehypeCodeBlock() {
       }
       const classes = child.properties.className
       let lang = ''
-      if (!classes) {
+      const langClass = Array.isArray(classes)
+        ? classes.find((c) => typeof c === 'string' && c.startsWith('language-'))
+        : undefined
+      if (!langClass) {
         node.children[0].properties = {
           className: ['language-text'],
         }
         lang = 'text'
       } else {
-        lang = classes[0].slice(9)
+        lang = langClass.slice(9)
       }
 
       const codeBlock = h(

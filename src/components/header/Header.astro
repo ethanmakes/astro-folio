@@ -133,7 +133,7 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
 {/* 移动端整幅菜单面板（顶栏之下，汉堡 morph 成 X 兼作关闭键，面板只放导航） */}
 <div
   id="menu-panel"
-  class="md:hidden fixed inset-0 z-[9] bg-primary opacity-0 pointer-events-none transition-opacity duration-200"
+  class="md:hidden fixed inset-0 z-[9] bg-primary opacity-0 invisible pointer-events-none transition-opacity duration-200"
   aria-hidden="true"
 >
   <nav class="h-full flex flex-col items-center justify-center gap-1 px-8" aria-label="Mobile navigation">
@@ -294,6 +294,7 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
     const toggle = document.getElementById('menu-toggle')
     if (!panel || !toggle) return
     panel.classList.toggle('opacity-0', !open)
+    panel.classList.toggle('invisible', !open)
     panel.classList.toggle('pointer-events-none', !open)
     panel.setAttribute('aria-hidden', String(!open))
     toggle.classList.toggle('open', open)
@@ -320,7 +321,9 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
         setMenu(panel?.classList.contains('opacity-0') ?? false)
       })
     }
-    document.querySelectorAll('.menu-panel-link').forEach((a) => {
+    document.querySelectorAll<HTMLElement>('.menu-panel-link').forEach((a) => {
+      if (a.dataset.bound === 'true') return
+      a.dataset.bound = 'true'
       a.addEventListener('click', closeMenu)
     })
 
@@ -340,6 +343,13 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
     w.__menuEscBound = true
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMenu()
+    })
+  }
+  if (!w.__menuResizeBound) {
+    w.__menuResizeBound = true
+    // 菜单打开时把窗口拉到桌面宽度：面板被 md:hidden 藏掉，但 <html> 的滚动锁不会自己解除
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+      if (e.matches) closeMenu()
     })
   }
 

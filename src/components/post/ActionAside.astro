@@ -29,6 +29,8 @@ import { sponsor } from '@/config.json'
 </div>
 
 <script>
+  import { copyText } from '@/utils/clipboard'
+
   function initActionAside() {
     const shareDialog = document.getElementById('share-dialog') as HTMLDialogElement | null
     const donateDialog = document.getElementById('donate-dialog') as HTMLDialogElement | null
@@ -55,9 +57,13 @@ import { sponsor } from '@/config.json'
           `https://twitter.com/intent/tweet?url=${encodeURIComponent(url!)}&text=${encodeURIComponent(text!)}&via=${encodeURIComponent(via!)}`,
         )
       })
-      shareDialog.querySelector('[data-share-copy]')?.addEventListener('click', () => {
-        navigator.clipboard.writeText(url!)
-        ;window.toast?.success('已复制到剪贴板')
+      shareDialog.querySelector('[data-share-copy]')?.addEventListener('click', async () => {
+        const ok = await copyText(url!)
+        if (ok) {
+          window.toast?.success('已复制到剪贴板')
+        } else {
+          window.toast?.error('复制失败，请手动复制')
+        }
       })
     }
 
