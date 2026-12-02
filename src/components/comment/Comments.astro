@@ -1,6 +1,73 @@
 ---
-// 评论已按一期方案关闭：Waline 需要单独部署服务端，与「纯静态、无后端」冲突，已移除。
-// 文章 frontmatter 的 comments 字段保留在 schema 中，将来接入 giscus 等零后端方案时在此恢复渲染。
+// 评论：giscus（零后端，评论数据存放在仓库的 GitHub Discussions 里）。
+// 开关与参数走 src/config.json 的 comments 段：enable=true 且 repoId/categoryId 非空才渲染；
+// 文章级开关仍由 frontmatter 的 comments 字段控制（见 pages/posts/[...slug].astro）。
+// 深/浅色跟随站点的 <html data-theme>：加载时按当前值，切换时 postMessage 同步给 iframe。
+import { comments } from '@/config.json'
+
+const giscus = comments.giscus
+const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.categoryId
 ---
 
-{/* 评论功能已关闭（原 Waline 实现已移除） */}
+{
+  enabled && (
+    <section class="mt-12" aria-label="评论">
+      <div id="giscus-container" />
+    </section>
+    <script
+      define:vars={{
+        repo: giscus.repo,
+        repoId: giscus.repoId,
+        category: giscus.category,
+        categoryId: giscus.categoryId,
+      }}
+    >
+      function giscusTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      }
+
+      function loadGiscus() {
+        const container = document.getElementById('giscus-container')
+        if (!container || container.dataset.loaded === 'true') return
+        container.dataset.loaded = 'true'
+        const script = document.createElement('script')
+        script.src = 'https://giscus.app/client.js'
+        script.async = true
+        script.crossOrigin = 'anonymous'
+        script.setAttribute('data-repo', repo)
+        script.setAttribute('data-repo-id', repoId)
+        script.setAttribute('data-category', category)
+        script.setAttribute('data-category-id', categoryId)
+        script.setAttribute('data-mapping', 'pathname')
+        script.setAttribute('data-strict', '0')
+        script.setAttribute('data-reactions-enabled', '1')
+        script.setAttribute('data-emit-metadata', '0')
+        script.setAttribute('data-input-position', 'top')
+        script.setAttribute('data-lang', 'zh-CN')
+        script.setAttribute('data-loading', 'lazy')
+        script.setAttribute('data-theme', giscusTheme())
+        container.appendChild(script)
+      }
+
+      function syncGiscusTheme() {
+        const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
+        iframe?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: giscusTheme() } } },
+          'https://giscus.app',
+        )
+      }
+
+      const gw = window
+      if (!gw.__giscusThemeBound) {
+        gw.__giscusThemeBound = true
+        new MutationObserver(syncGiscusTheme).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme'],
+        })
+      }
+
+      document.addEventListener('astro:page-load', loadGiscus)
+      loadGiscus()
+    </script>
+  )
+}

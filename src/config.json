@@ -108,5 +108,14 @@
     "microsoftClarity": {
       "projectId": ""
     }
+  },
+  "comments": {
+    "enable": false,
+    "giscus": {
+      "repo": "",
+      "repoId": "",
+      "category": "",
+      "categoryId": ""
+    }
   }
 }

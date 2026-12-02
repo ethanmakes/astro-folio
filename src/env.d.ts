@@ -54,6 +54,7 @@ declare global {
     __headerScrollBound?: boolean
     __menuEscBound?: boolean
     __menuResizeBound?: boolean
+    __giscusThemeBound?: boolean
     __themeMediaBound?: boolean
     __tocScrollBound?: boolean
     __readingProgressBound?: boolean
