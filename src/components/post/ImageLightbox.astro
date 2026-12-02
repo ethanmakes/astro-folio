@@ -235,6 +235,13 @@
       else if (e.key === 'ArrowLeft') step(-1)
       else if (e.key === 'ArrowRight') step(1)
     })
+
+    // 切页前兜底解锁：灯箱开着时用浏览器前进/后退离开，新页面的灯箱未打开，
+    // closeLightbox 会因 is-open 缺失直接返回，<html> 的滚动锁只能靠这里清掉。
+    document.addEventListener('astro:before-swap', () => {
+      closeLightbox()
+      document.documentElement.style.overflow = ''
+    })
   }
 
   document.addEventListener('astro:page-load', initLightbox)

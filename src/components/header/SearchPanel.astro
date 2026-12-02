@@ -324,6 +324,17 @@
     </div>`
   }
 
+  // 动态文本拼入 innerHTML 前必须转义（用户输入的关键词、文章标题与 URL 都不可信）。
+  // 例外：item.excerpt 来自 Pagefind 且自带 <mark> 高亮标签，保持原样渲染。
+  function escapeHtml(str: string) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+  }
+
   function initSearch() {
     const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null
     if (!dialog || dialog.dataset.bound === 'true') return
@@ -380,15 +391,15 @@
       if (results.length === 0) {
         resultsBox.innerHTML = stateWrap(
           'icon-ghost',
-          `没有找到与「${keyword}」相关的内容`,
+          `没有找到与「${escapeHtml(keyword)}」相关的内容`,
           '试试更短或更常见的关键词',
         )
         return
       }
       const items = results
         .map(
-          (item) => `<a href="${withBasePrefix(item.url)}" class="search-item" data-search-result>
-            <div class="search-item-title">${item.meta.title}</div>
+          (item) => `<a href="${escapeHtml(withBasePrefix(item.url))}" class="search-item" data-search-result>
+            <div class="search-item-title">${escapeHtml(item.meta.title)}</div>
             <p class="search-item-excerpt">${item.excerpt}</p>
           </a>`,
         )
@@ -400,21 +411,34 @@
       })
     }
 
+    let searchSeq = 0
+
     async function search(value: string) {
+      const seq = ++searchSeq
       if (!value) {
         results = []
+        isLoading = false
         render()
         return
       }
       isLoading = true
       render()
-      await loadPagefind()
-      if (pagefind) {
-        const res = await pagefind.search(value)
-        results = await Promise.all(res.results.map((r) => r.data()))
+      try {
+        await loadPagefind()
+        if (pagefind) {
+          const res = await pagefind.search(value)
+          if (seq !== searchSeq) return
+          results = await Promise.all(res.results.map((r) => r.data()))
+        }
+      } catch {
+        if (seq !== searchSeq) return
+        results = []
+      } finally {
+        if (seq === searchSeq) {
+          isLoading = false
+          render()
+        }
       }
-      isLoading = false
-      render()
     }
 
     let debounceTimer: number | undefined

@@ -11,8 +11,9 @@ interface Props {
 const { title = site.title, description = site.description, image } = Astro.props
 
 // 分享图：页面没传专属图时用站点默认图（config 的 site.ogImage，1200×630），
-// 保证每页分享出去都带图。默认图走 withBase 拼子路径，专属图保持原有解析方式。
-const ogImage = image ? new URL(image, Astro.url) : new URL(withBase(site.ogImage), Astro.url)
+// 保证每页分享出去都带图。默认图与专属图统一走 withBase 拼子路径（外链原样返回），
+// 否则站内根相对路径的文章封面在子路径部署下会丢掉 base 前缀导致分享图 404。
+const ogImage = new URL(withBase(image || site.ogImage), Astro.url)
 
 const titleWithSiteSuffix = title === site.title ? title : `${title} - ${site.title}`
 ---

@@ -30,7 +30,7 @@ const qrSvg = await QRCode.toString(url, { type: 'svg', width: 180, margin: 0 })
   <div class="share-panel bg-primary text-primary rounded-2xl p-2 w-[420px] max-w-[calc(100vw-2rem)] border border-primary flex flex-col">
     <h2 class="px-3 py-1 font-bold">分享此内容</h2>
     <hr class="my-2 border-primary" />
-    <div class="px-3 py-2 grid grid-cols-[180px_1fr] gap-3">
+    <div class="px-3 py-2 grid grid-cols-1 sm:grid-cols-[180px_1fr] justify-items-center sm:justify-items-stretch gap-4 sm:gap-3">
       <div class="size-[180px] max-w-full [&>svg]:size-full" set:html={qrSvg} />
       <div class="flex flex-col justify-center gap-2">
         <div class="text-sm text-secondary">分享到...</div>
@@ -68,7 +68,7 @@ const qrSvg = await QRCode.toString(url, { type: 'svg', width: 180, margin: 0 })
           class="object-cover"
           width="300"
           height="300"
-          src={sponsor.wechat}
+          src={withBase(sponsor.wechat)}
           alt="微信赞赏码"
           loading="lazy"
           decoding="async"

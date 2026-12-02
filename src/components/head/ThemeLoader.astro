@@ -1,5 +1,19 @@
-<script>
-  import { getLocalTheme, getSystemTheme, changePageTheme } from '@/utils/theme'
+<script is:inline>
+  // 同步内联执行：首屏渲染前就定好主题，避免暗色模式闪白。
+  // 逻辑与 @/utils/theme.ts 保持一致（内联脚本无法 import，故在此内联一份）：
+  // getLocalTheme / getSystemTheme / changePageTheme 三者的最小复刻。
+  function getSystemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  }
+
+  function getLocalTheme() {
+    const local = localStorage.getItem('gyoza-theme')
+    if (local === 'dark' || local === 'light') {
+      return local
+    }
+    localStorage.setItem('gyoza-theme', 'system')
+    return 'system'
+  }
 
   // 哀悼日
   const MOURNING_DAYS = ['4-4', '5-12', '7-7', '9-18', '12-13']
@@ -13,12 +27,10 @@
   function load() {
     const localTheme = getLocalTheme()
     document.documentElement.setAttribute('data-theme-mode', localTheme)
-    const systemTheme = getSystemTheme()
-    if (localTheme === 'system') {
-      changePageTheme(systemTheme)
-    } else {
-      changePageTheme(localTheme)
-    }
+    document.documentElement.setAttribute(
+      'data-theme',
+      localTheme === 'system' ? getSystemTheme() : localTheme,
+    )
     if (isMourningDay()) {
       document.documentElement.classList.add('gray')
     }
