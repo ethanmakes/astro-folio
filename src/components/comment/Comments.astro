@@ -8,8 +8,8 @@ import { withBase } from '@/utils/url'
 
 const giscus = comments.giscus
 // 自定义主题：按 Folio 色板改过的 giscus 官方主题（public/giscus/*.css），深浅各一份。
-const themeLightUrl = new URL(withBase('/giscus/folio-light.css'), Astro.url).href
-const themeDarkUrl = new URL(withBase('/giscus/folio-dark.css'), Astro.url).href
+const themeLightUrl = new URL(withBase('/giscus/folio-light-v2.css'), Astro.url).href
+const themeDarkUrl = new URL(withBase('/giscus/folio-dark-v2.css'), Astro.url).href
 const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.categoryId
 ---
 
@@ -57,24 +57,14 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         container.appendChild(script)
       }
 
-      // 主题同步：giscus 对自定义主题 URL 不响应 setConfig 的 theme 切换，
-      // 故主题变化时按新主题整体重挂评论框（首屏读取主题的路径已验证可靠）。
-      let giscusLoadedTheme = ''
-      const _loadGiscus = loadGiscus
-      loadGiscus = function () {
-        giscusLoadedTheme = giscusTheme()
-        _loadGiscus()
-      }
-
+      // 主题同步：给 iframe 发 setConfig 消息换主题文件，不重载
+      // （自定义主题 URL 经隔离页实测可被 setConfig 切换，2026-12-02）。
       function syncGiscusTheme() {
-        const next = giscusTheme()
-        if (!giscusLoadedTheme || next === giscusLoadedTheme) return
-        const container = document.getElementById('giscus-container')
-        if (!container) return
-        container.innerHTML = ''
-        delete container.dataset.loaded
-        giscusLoadedTheme = next
-        _loadGiscus()
+        const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
+        iframe?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: giscusTheme() } } },
+          'https://giscus.app',
+        )
       }
 
       const gw = window
