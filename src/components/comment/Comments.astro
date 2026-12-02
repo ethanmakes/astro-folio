@@ -57,12 +57,24 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         container.appendChild(script)
       }
 
+      // 主题同步：giscus 对自定义主题 URL 不响应 setConfig 的 theme 切换，
+      // 故主题变化时按新主题整体重挂评论框（首屏读取主题的路径已验证可靠）。
+      let giscusLoadedTheme = ''
+      const _loadGiscus = loadGiscus
+      loadGiscus = function () {
+        giscusLoadedTheme = giscusTheme()
+        _loadGiscus()
+      }
+
       function syncGiscusTheme() {
-        const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
-        iframe?.contentWindow?.postMessage(
-          { giscus: { setConfig: { theme: giscusTheme() } } },
-          'https://giscus.app',
-        )
+        const next = giscusTheme()
+        if (!giscusLoadedTheme || next === giscusLoadedTheme) return
+        const container = document.getElementById('giscus-container')
+        if (!container) return
+        container.innerHTML = ''
+        delete container.dataset.loaded
+        giscusLoadedTheme = next
+        _loadGiscus()
       }
 
       const gw = window
