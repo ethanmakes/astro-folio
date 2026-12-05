@@ -40,7 +40,7 @@ astro-folio 是在 astro-gyoza 基础上的一次全面重构：技术栈升级�
 - ✅ 评论（giscus）：零后端，评论存放在仓库的 GitHub Discussions 里；自带与 Folio 色板配套的主题，跟随站点深浅色即时变色（纯 CSS，不重载）
 - ✅ 部署地址单点配置：只改 `src/config.json` 的 `site.url`，域名与子路径由构建自动拆分
 - ✅ 纯 Astro + 原生 JS，无 React 运行时；TypeScript 类型完备（astro check 零错误）
-- ✅ Lighthouse 跑分：无障碍 100 · 最佳实践 100 · SEO 100（[在线 PageSpeed 检测](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fethanmakes.github.io%2Fastro-folio%2F)）
+- ✅ Lighthouse 跑分：性能 100 · 无障碍 100 · 最佳实践 100 · SEO 100，桌面与移动端均 4×100（[在线 PageSpeed 检测](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fethanmakes.github.io%2Fastro-folio%2F)）
 
 ## 🔧 Tech Stack
 
