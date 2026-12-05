@@ -59,6 +59,8 @@ pnpm dev
 
 网站配置保存在 `src/config.json` 文件：先把 `site.url` 改成你的站点地址（域名与子路径都写在这一个地方，构建时自动拆分）。文章放在 `src/content/posts/`，frontmatter 字段：`title`、`date`、`lastMod`、`summary`、`cover`、`category`、`tags`、`series`、`seriesOrder`、`comments`、`draft`、`sticky`。
 
+主题语言在同一文件的 `site.lang` 里设置：`'en'`（默认）或 `'zh-CN'`。切换的是主题固定文案（导航、搜索、文章信息、归档、404、页脚）、日期、相对时间和 giscus 评论语言；你自己写的内容（文章、菜单名、站点标题/简介）不受影响。未分类文章的默认名跟随语言（`Uncategorized` / `未分类`），可用 `content.uncategorized` 覆盖。
+
 ## 📦 部署
 
 仓库自带 GitHub Pages 工作流：把 `src/config.json` 的 `site.url` 改为你的 Pages 地址，在仓库 Settings → Pages 里将 Source 设为 GitHub Actions，之后每次推送到 `main` 分支都会自动构建并发布。也可以部署到 Vercel / Netlify 等平台：构建命令 `pnpm build`，输出目录 `dist`。

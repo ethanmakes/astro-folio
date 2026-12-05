@@ -59,6 +59,8 @@ pnpm dev
 
 Site configuration lives in `src/config.json`. Start by setting `site.url` to your site's address — origin and subpath both go in this one place and are split automatically at build time. Posts live in `src/content/posts/`; frontmatter fields: `title`, `date`, `lastMod`, `summary`, `cover`, `category`, `tags`, `series`, `seriesOrder`, `comments`, `draft`, `sticky`.
 
+Theme language is `site.lang` in the same file: `'en'` (default) or `'zh-CN'`. It switches the theme's fixed copy (navigation, search, post meta, archive, 404, footer), dates, relative time, and the giscus comment language. Your own content — posts, menu names, site title/bio — is untouched. The fallback name for posts without a category follows the language (`Uncategorized` / `未分类`); override it with `content.uncategorized`.
+
 ## 📦 Deployment
 
 A GitHub Pages workflow ships with the repo: set `site.url` in `src/config.json` to your Pages address, set the Pages Source to GitHub Actions under Settings → Pages, and every push to `main` will build and publish automatically. Vercel / Netlify and similar platforms work too: build command `pnpm build`, output directory `dist`.
