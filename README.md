@@ -40,7 +40,7 @@ Folio is a thorough rebuild of astro-gyoza: the stack moves to Astro 7 + Tailwin
 - ✅ Comments powered by [giscus](https://giscus.app): zero-backend — comments live in your repo's GitHub Discussions, with a bundled Folio-palette theme that follows dark/light mode instantly (pure CSS, no reload)
 - ✅ Single-point deploy URL: set `site.url` in `src/config.json` only — origin and subpath are split automatically at build time
 - ✅ Pure Astro + vanilla JS, no React runtime; full TypeScript types (astro check passes with zero errors)
-- ✅ Lighthouse scores: Accessibility 100 · Best Practices 100 · SEO 100 ([run PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fethanmakes.github.io%2Fastro-folio%2F))
+- ✅ Lighthouse scores: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100 on desktop (mobile: Performance 99, Accessibility 100) ([run PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fethanmakes.github.io%2Fastro-folio%2F))
 
 ## 🔧 Tech Stack
 
