@@ -1,8 +1,15 @@
 // Content Layer API（Astro 7）：集合定义从 src/content/config.ts 迁入此文件。
-// category 按 Ethan 拍板正式确立为一等字段，与 tags 并存；缺失时默认「未分类」。
+// category 按 Ethan 拍板正式确立为一等字段，与 tags 并存；缺失时默认「未分类」
+// （config.json 的 content.uncategorized 可覆盖，缺省则取当前语言的词典默认值）。
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import appConfig from './config.json'
+import { t } from './i18n/index'
+
+const uncategorizedName =
+  (appConfig as { content?: { uncategorized?: string } }).content?.uncategorized ??
+  t('category.uncategorized')
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
@@ -12,7 +19,7 @@ const posts = defineCollection({
     lastMod: z.date().optional(),
     summary: z.string().optional(),
     cover: z.string().optional(),
-    category: z.string().default('未分类'),
+    category: z.string().default(uncategorizedName),
     tags: z.array(z.string()).default([]),
     // 系列：同 series 值的文章归为一个系列（≥2 篇时文末渲染系列框）；
     // seriesOrder 控制系列内排序，未填的按日期排在已填之后。

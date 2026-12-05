@@ -1,35 +1,41 @@
-// 获取两个日期的相对时间
-export function getRelativeTime(startDate: Date, endDate = new Date()) {
+// 日期工具：语言由调用方传入（服务端从 i18n 的 lang 传，客户端读
+// document.documentElement.lang 传）。本模块不 import 词典，避免词典
+// 被打进客户端 JS。
+import type { Locale } from '@/i18n'
+
+// 获取两个日期的相对时间；超过 10 天返回 null，调用方回落到格式化日期
+export function getRelativeTime(startDate: Date, lang: Locale, endDate = new Date()) {
   const diffSeconds = Math.floor((endDate.getTime() - startDate.getTime()) / 1000)
   if (diffSeconds < 0) {
     return null
   }
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' })
   const diffMinutes = Math.floor(diffSeconds / 60)
   if (diffMinutes < 10) {
-    return '刚刚'
+    return rtf.format(0, 'minute')
   }
   if (diffMinutes < 60) {
-    return `${diffMinutes} 分钟前`
+    return rtf.format(-diffMinutes, 'minute')
   }
   const diffHours = Math.floor(diffMinutes / 60)
   if (diffHours < 24) {
-    return `${diffHours} 小时前`
+    return rtf.format(-diffHours, 'hour')
   }
   const diffDays = Math.floor(diffHours / 24)
   if (diffDays < 10) {
-    return `${diffDays} 天前`
+    return rtf.format(-diffDays, 'day')
   }
   return null
 }
 
-// 获取一个格式化的日期，格式为：2024 年 1 月 1 日 星期一
-export function getFormattedDate(date: Date) {
-  const year = date.getFullYear()
-  const month = date.getMonth() + 1
-  const day = date.getDate()
-  const week = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][date.getDay()]
-
-  return `${year} 年 ${month} 月 ${day} 日 ${week}`
+// 获取一个格式化的日期，例如 en: Saturday, December 5, 2026；zh-CN: 2026年12月5日星期六
+export function getFormattedDate(date: Date, lang: Locale) {
+  return date.toLocaleDateString(lang, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    weekday: 'long',
+  })
 }
 
 // 数字前补 0
@@ -37,15 +43,16 @@ function padZero(number: number, len = 2) {
   return number.toString().padStart(len, '0')
 }
 
-// 获取格式化后的日期时间，格式：2024 年 01 月 01 日 12:00
-export function getFormattedDateTime(date: Date) {
-  const year = date.getFullYear()
-  const month = padZero(date.getMonth() + 1)
-  const day = padZero(date.getDate())
-  const hours = padZero(date.getHours())
-  const minutes = padZero(date.getMinutes())
-
-  return `${year} 年 ${month} 月 ${day} 日 ${hours}:${minutes}`
+// 获取格式化后的日期时间，例如 en: 12/05/2026, 21:40；zh-CN: 2026/12/05 21:40
+export function getFormattedDateTime(date: Date, lang: Locale) {
+  return date.toLocaleString(lang, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
 }
 
 // 获取两个日期的相差的天数

@@ -21,12 +21,25 @@ import rehypeKatex from 'rehype-katex'
 // 会与 base 重复拼接，所以必须拆开。更换部署地址只需改 config.json 的 site.url
 // 一处：部署到根路径就写不带子路径的地址，base 会自动变为 '/'。
 import { readFileSync } from 'node:fs'
+import { validateConfig, validateI18nDictionaries } from './src/utils/validate-config'
+
+// 构建期校验：config.json 非法值 / 两份词典不对称时直接抛错阻断构建。
+validateConfig()
+validateI18nDictionaries()
+
 const { site: siteConfig } = JSON.parse(
   readFileSync(new URL('./src/config.json', import.meta.url), 'utf-8'),
 )
 const siteUrl = new URL(siteConfig.url)
 const SITE_ORIGIN = siteUrl.origin
 const BASE = siteUrl.pathname.replace(/\/+$/, '') || '/'
+
+// 当前语言的词典（site.lang 缺省时默认 en；非法值已被上面的 Zod 校验拦截）。
+// 脚注标签、剧透提示等 markdown 层文案从这里取。
+const lang = siteConfig.lang === 'zh-CN' ? 'zh-CN' : 'en'
+const dict = JSON.parse(
+  readFileSync(new URL(`./src/i18n/${lang}.json`, import.meta.url), 'utf-8'),
+)
 
 // https://astro.build/config
 export default defineConfig({
@@ -43,7 +56,13 @@ export default defineConfig({
     // Astro 7 默认 Sätteri 处理器不支持自定义 remark/rehype 插件，显式切回 unified 管线
     processor: unified({
       smartypants: false,
-      remarkPlugins: [remarkMath, remarkDirective, remarkEmbed, remarkSpoiler, remarkReadingTime],
+      remarkPlugins: [
+        remarkMath,
+        remarkDirective,
+        remarkEmbed,
+        [remarkSpoiler, { title: dict.markdown.spoilerTitle }],
+        remarkReadingTime,
+      ],
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeKatex,
@@ -54,7 +73,10 @@ export default defineConfig({
         rehypeCodeHighlight,
         rehypeTableBlock,
       ],
-      remarkRehype: { footnoteLabel: '参考', footnoteBackLabel: '返回正文' },
+      remarkRehype: {
+        footnoteLabel: dict.markdown.footnoteLabel,
+        footnoteBackLabel: dict.markdown.footnoteBackLabel,
+      },
     }),
   },
   vite: {

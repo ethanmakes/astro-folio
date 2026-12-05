@@ -1,6 +1,6 @@
 import { codes, types, constants } from 'micromark-util-symbol'
 
-export function remarkSpoiler() {
+export function remarkSpoiler(options = {}) {
   const self = this
   const data = self.data()
 
@@ -8,7 +8,7 @@ export function remarkSpoiler() {
   const fromMarkdownExtensions = data.fromMarkdownExtensions || (data.fromMarkdownExtensions = [])
 
   micromarkExtensions.push(spoilerSyntax())
-  fromMarkdownExtensions.push(spoilerFromMarkdown())
+  fromMarkdownExtensions.push(spoilerFromMarkdown(options.title ?? 'You know too much'))
 }
 
 function spoilerSyntax() {
@@ -91,7 +91,7 @@ function markerTokenize(effects, ok, nok) {
   return start
 }
 
-function spoilerFromMarkdown() {
+function spoilerFromMarkdown(title) {
   function enterHandler(token) {
     this.enter(
       {
@@ -110,7 +110,7 @@ function spoilerFromMarkdown() {
       hName: 'span',
       hProperties: {
         className: 'spoiler',
-        title: '你知道的太多了',
+        title,
       },
     }
   }
