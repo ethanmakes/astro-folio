@@ -1,5 +1,6 @@
 ---
 import RelativeDate from './RelativeDate.astro'
+import { t } from '@/i18n'
 
 interface Props {
   date: Date
@@ -16,14 +17,14 @@ const { date, lastMod, words, readingMinutes, class: className } = Astro.props
   <div>
     <i class="iconfont icon-calendar"></i>
     <RelativeDate date={date} />
-    {lastMod && <span class="text-xs">(已编辑)</span>}
+    {lastMod && <span class="text-xs">{t('post.edited')}</span>}
   </div>
   <div>
     <i class="iconfont icon-file-list"></i>
-    <span>{words} 字</span>
+    <span>{t('post.words', { words })}</span>
   </div>
   <div>
     <i class="iconfont icon-timer"></i>
-    <span>{Math.ceil(readingMinutes)} 分钟</span>
+    <span>{t('post.readingMinutes', { minutes: Math.ceil(readingMinutes) })}</span>
   </div>
 </div>

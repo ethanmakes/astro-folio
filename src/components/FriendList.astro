@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import { withBase } from '@/utils/url'
+import { t } from '@/i18n'
 
 const friends = await getCollection('friends')
 ---
@@ -14,7 +15,7 @@ const friends = await getCollection('friends')
             <img
               class="shrink-0 size-16 object-contain rounded-full"
               src={withBase(friend.data.avatar)}
-              alt={`Friend avatar: ${friend.data.title}`}
+              alt={t('friend.avatarAlt', { name: friend.data.title })}
               loading="lazy"
             />
             <div class="min-w-0 grow">

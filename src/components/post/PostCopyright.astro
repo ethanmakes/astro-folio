@@ -4,6 +4,7 @@
 import { author, site } from '@/config.json'
 import { getFormattedDateTime } from '@/utils/date'
 import { withBase } from '@/utils/url'
+import { t, lang } from '@/i18n'
 
 interface Props {
   title: string
@@ -15,32 +16,40 @@ const { title, slug, lastMod } = Astro.props
 
 // slug 是根相对语义，先补 base 再拼站点完整地址，否则子路径会被 new URL 的绝对路径吞掉
 const url = new URL(withBase(slug), site.url).href
-const lastModStr = getFormattedDateTime(lastMod)
+const lastModStr = getFormattedDateTime(lastMod, lang)
+// 许可协议 deed 页跟随语言：zh-CN 看 deed.zh，其余看 deed.en
+const deedLang = lang === 'zh-CN' ? 'zh' : 'en'
 ---
 
 <section class="text-xs leading-loose text-secondary">
-  <p>文章标题：{title}</p>
-  <p>文章作者：{author.name}</p>
+  <p>{t('post.titleLabel')}{title}</p>
+  <p>{t('post.authorLabel')}{author.name}</p>
   <p class="break-all">
-    <span>文章链接：{url}</span>
-    <span role="button" class="cursor-pointer select-none" data-copy-url={url}>[复制]</span>
+    <span>{t('post.linkLabel')}{url}</span>
+    <span
+      role="button"
+      class="cursor-pointer select-none"
+      data-copy-url={url}
+      data-msg-success={t('post.articleLinkCopied')}
+      data-msg-error={t('post.copyFailed')}
+    >{t('post.copyUrl')}</span>
   </p>
-  <p>最后修改时间：{lastModStr}</p>
+  <p>{t('post.lastModLabel')}{lastModStr}</p>
   <hr class="my-3 border-primary" />
   <div>
     <p>
-      商业转载请联系站长获得授权，非商业转载请注明本文出处及文章链接，您可以自由地在任何媒体以任何形式复制和分发作品，也可以修改和创作，但是分发衍生作品时必须采用相同的许可协议。
+      {t('post.licenseNotice')}
       <br />
-      本文采用
+      {t('post.licenseThisWork')}
       <a
         class="hover:underline hover:text-accent underline-offset-2"
-        href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh"
+        href={`https://creativecommons.org/licenses/by-nc-sa/4.0/deed.${deedLang}`}
         target="_blank"
         rel="noopener noreferrer"
       >
         CC BY-NC-SA 4.0
       </a>
-      进行许可。
+      {t('post.licenseSuffix')}
     </p>
   </div>
 </section>
@@ -55,9 +64,9 @@ const lastModStr = getFormattedDateTime(lastMod)
       el.addEventListener('click', async () => {
         const ok = await copyText(el.dataset.copyUrl!)
         if (ok) {
-          window.toast?.success('已复制文章链接')
+          window.toast?.success(el.dataset.msgSuccess ?? '')
         } else {
-          window.toast?.error('复制失败，请手动复制')
+          window.toast?.error(el.dataset.msgError ?? '')
         }
       })
     })

@@ -7,6 +7,7 @@
 // 随之翻转，切换主题时评论框纯 CSS 变色：不发消息、不换样式文件、不重载。
 import { comments } from '@/config.json'
 import { withBase } from '@/utils/url'
+import { t, lang } from '@/i18n'
 
 const giscus = comments.giscus
 // 自定义主题：按 Folio 色板改过的 giscus 官方主题（public/giscus/folio-auto.css），深浅合一。
@@ -16,7 +17,7 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
 
 {
   enabled && (
-    <section class="mt-12" aria-label="评论">
+    <section class="mt-12" aria-label={t('comments.label')}>
       <div id="giscus-container" />
     </section>
     <style is:global>
@@ -41,6 +42,7 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         category: giscus.category,
         categoryId: giscus.categoryId,
         themeUrl,
+        lang,
       }}
     >
       function loadGiscus() {
@@ -60,7 +62,7 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         script.setAttribute('data-reactions-enabled', '1')
         script.setAttribute('data-emit-metadata', '0')
         script.setAttribute('data-input-position', 'top')
-        script.setAttribute('data-lang', 'zh-CN')
+        script.setAttribute('data-lang', lang)
         script.setAttribute('data-loading', 'lazy')
         script.setAttribute('data-theme', themeUrl)
         container.appendChild(script)

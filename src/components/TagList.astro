@@ -1,5 +1,6 @@
 ---
 import { withBase } from '@/utils/url'
+import { t } from '@/i18n'
 
 interface Props {
   tags: {
@@ -14,7 +15,7 @@ const { tags } = Astro.props
 
 {
   tags.length === 0 ? (
-    <div class="text-center text-sm">作者没有准备标签😦</div>
+    <div class="text-center text-sm">{t('home.noTags')}</div>
   ) : (
     <div class="flex flex-wrap gap-2.5">
       {tags.map((tag) => (

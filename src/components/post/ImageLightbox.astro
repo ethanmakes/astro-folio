@@ -2,15 +2,16 @@
 // 正文图片灯箱：由 MarkdownLayout 引入。点击正文图片打开全屏灯箱，
 // 深色衬底、图片居中 contain、同篇多图可左右切换，alt 文本作说明。
 // 被 <a> 包裹的图片不劫持，保持原链接行为。
+import { t } from '@/i18n'
 ---
 
-<div id="image-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="图片查看">
-  <button type="button" class="lb-close" aria-label="关闭">
+<div id="image-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label={t('post.lightboxLabel')}>
+  <button type="button" class="lb-close" aria-label={t('post.lightboxClose')}>
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M6 6l12 12M18 6L6 18"></path>
     </svg>
   </button>
-  <button type="button" class="lb-nav lb-prev" aria-label="上一张">
+  <button type="button" class="lb-nav lb-prev" aria-label={t('post.lightboxPrev')}>
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14.5 5.5L8 12l6.5 6.5"></path>
     </svg>
@@ -19,7 +20,7 @@
     <img class="lb-img" alt="" />
     <figcaption class="lb-caption"></figcaption>
   </figure>
-  <button type="button" class="lb-nav lb-next" aria-label="下一张">
+  <button type="button" class="lb-nav lb-next" aria-label={t('post.lightboxNext')}>
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9.5 5.5L16 12l-6.5 6.5"></path>
     </svg>

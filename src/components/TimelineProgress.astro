@@ -1,17 +1,64 @@
 ---
 // 替代原 React 版 TimelineProgress（archives 页）：
 // 年/日进度 + 数字滚动（原 framer-motion CountUp 改原生 rAF 复刻），1s 间隔刷新逻辑不变。
+// 中英模板词序不同（"今天是 {year} 年的第 {day} 天" vs "Today is day {day} of {year}"），
+// 按 {xxx} 插值拆成片段渲染，countup span 在 DOM 里的顺序保持不变，脚本按顺序取值。
+import { t } from '@/i18n'
+
+type Segment = { slot: string | null; text: string }
+
+function segments(template: string): Segment[] {
+  return template
+    .split(/(\{\w+\})/g)
+    .filter(Boolean)
+    .map((part) => {
+      const m = part.match(/^\{(\w+)\}$/)
+      return m ? { slot: m[1], text: '' } : { slot: null, text: part }
+    })
+}
 ---
 
 <div id="timeline-progress">
   <p class="mt-4">
-    今天是 <span data-year>0</span> 年的第 <span data-countup data-to="0" data-decimals="0">0</span> 天
+    {
+      segments(t('archive.todayIs')).map((seg) =>
+        seg.slot === 'year' ? (
+          <span data-year>0</span>
+        ) : seg.slot === 'day' ? (
+          <span data-countup data-to="0" data-decimals="0">
+            0
+          </span>
+        ) : (
+          seg.text
+        ),
+      )
+    }
   </p>
   <p class="mt-4">
-    今年已过 <span data-countup data-to="0" data-decimals="5">0</span>%
+    {
+      segments(t('archive.yearPassed')).map((seg) =>
+        seg.slot === 'percent' ? (
+          <span data-countup data-to="0" data-decimals="5">
+            0
+          </span>
+        ) : (
+          seg.text
+        ),
+      )
+    }
   </p>
   <p class="mt-4">
-    今天已过 <span data-countup data-to="0" data-decimals="5">0</span>%
+    {
+      segments(t('archive.dayPassed')).map((seg) =>
+        seg.slot === 'percent' ? (
+          <span data-countup data-to="0" data-decimals="5">
+            0
+          </span>
+        ) : (
+          seg.text
+        ),
+      )
+    }
   </p>
 </div>
 

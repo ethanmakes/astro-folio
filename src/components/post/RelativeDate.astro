@@ -1,6 +1,7 @@
 ---
 // 替代原 React 版 RelativeDate：服务端直出格式化日期，客户端脚本按原 utils/date 规则替换为相对时间。
 import { getFormattedDate } from '@/utils/date'
+import { lang } from '@/i18n'
 
 interface Props {
   date: Date
@@ -9,7 +10,7 @@ interface Props {
 const { date } = Astro.props
 ---
 
-<span data-relative-date={date.toISOString()}>{getFormattedDate(date)}</span>
+<span data-relative-date={date.toISOString()}>{getFormattedDate(date, lang)}</span>
 
 <script>
   import { getRelativeTime } from '@/utils/date'
@@ -17,7 +18,9 @@ const { date } = Astro.props
   function initRelativeDates() {
     document.querySelectorAll<HTMLElement>('[data-relative-date]').forEach((el) => {
       if (el.dataset.replaced === 'true') return
-      const relative = getRelativeTime(new Date(el.dataset.relativeDate!))
+      // <html lang> 已与配置语言同步，直接读它，不把词典打进客户端
+      const lang = document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en'
+      const relative = getRelativeTime(new Date(el.dataset.relativeDate!), lang)
       if (relative) {
         el.textContent = relative
         el.dataset.replaced = 'true'

@@ -11,6 +11,7 @@ import CategoryList from '@/components/CategoryList.astro'
 import { withBase } from '@/utils/url'
 import type { CollectionEntry } from 'astro:content'
 import Hero from '@/components/hero/Hero.astro'
+import { t } from '@/i18n'
 
 export const getStaticPaths = (async () => {
   const sortedPosts = await getSortedPosts()
@@ -52,7 +53,7 @@ const getPageUrl = (page: number) => {
     {currentPage === 1 && <Hero />}
     <div class="max-w-[1100px] px-4 md:px-8 pt-12 pb-20 lg:pt-16 mx-auto grid lg:grid-cols-[auto_300px] gap-10">
       <div class="min-w-0">
-        <SectionBlock title="最新发布">
+        <SectionBlock title={t('home.latest')}>
           <PostList posts={data} />
           {
             totalPage > 1 && (
@@ -63,16 +64,16 @@ const getPageUrl = (page: number) => {
       </div>
       <div>
         <aside class="md:sticky md:top-20 space-y-10">
-          <SectionBlock title="分类">
+          <SectionBlock title={t('home.categories')}>
             <CategoryList categories={allCategories} />
           </SectionBlock>
-          <SectionBlock title="热门标签">
+          <SectionBlock title={t('home.hotTags')}>
             <TagList tags={hotTags} />
             {
               allTags.length > hotTags.length && (
                 <div class="mt-2 text-right">
                   <a class="text-sm text-secondary hover:text-accent" href={withBase('/tags')}>
-                    更多标签 <i class="iconfont icon-arrow-right" />
+                    {t('home.moreTags')} <i class="iconfont icon-arrow-right" />
                   </a>
                 </div>
               )

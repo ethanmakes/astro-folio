@@ -1,5 +1,6 @@
 ---
 // 替代原 React 版 BackToTopFAB：滚动 >100 显示（缩放淡入），点击平滑回顶。
+import { t } from '@/i18n'
 ---
 
 <div class="fixed right-4 bottom-6 z-10">
@@ -7,7 +8,7 @@
     id="back-to-top"
     class="size-10 rounded-full shadow-lg shadow-zinc-800/5 border border-primary bg-white/50 dark:bg-zinc-800/50 backdrop-blur opacity-0 scale-0 pointer-events-none transition-all duration-300"
     type="button"
-    aria-label="Back to top"
+    aria-label={t('nav.backToTop')}
   >
     <i class="iconfont icon-rocket"></i>
   </button>

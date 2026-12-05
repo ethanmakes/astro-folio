@@ -18,6 +18,7 @@ import { menus, author, site } from '@/config.json'
 import SearchPanel from './SearchPanel.astro'
 import ThemeCycler from './ThemeCycler.astro'
 import { withBase } from '@/utils/url'
+import { t } from '@/i18n'
 
 interface Props {
   title?: string
@@ -58,11 +59,11 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
   >
     <div id="brand-cell" class="flex items-center overflow-hidden">
       {/* 品牌区（全端统一居左）：logo + 站点字标，移动端字标略小 */}
-      <a class="flex items-center gap-2 md:gap-3 shrink-0" href={withBase('/')} title="Nav to home">
+      <a class="flex items-center gap-2 md:gap-3 shrink-0" href={withBase('/')} title={t('nav.homeTitle')}>
         <img
           class="size-9 md:size-[44px] select-none object-cover rounded-xl md:rounded-2xl"
           src={withBase(author.avatar)}
-          alt="Site owner avatar"
+          alt={t('nav.avatarAlt')}
         />
         <span class="text-[17px] md:text-[21px] font-bold leading-none tracking-tight whitespace-nowrap">{site.title}</span>
       </a>
@@ -70,7 +71,7 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
     <div class="relative flex items-center justify-center">
       <div id="header-menu-wrap" class="hidden md:block md:h-full transition-opacity duration-300">
         {/* 横排菜单（md 起）：与品牌同行，当前页 accent 色 + 加粗 + 顶栏底部实色下划线 */}
-        <nav id="header-menu-lg" class="hidden md:block h-full" aria-label="Main navigation">
+        <nav id="header-menu-lg" class="hidden md:block h-full" aria-label={t('nav.main')}>
           <div class="flex h-full gap-10">
             {
               menuItems.map((menu) => (
@@ -110,7 +111,7 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
         id="search-open"
         class="size-10 md:size-11 flex items-center justify-center text-[19px] md:text-lg hover:text-accent transition-colors"
         type="button"
-        aria-label="Search"
+        aria-label={t('nav.search')}
       >
         <i class="iconfont icon-search"></i>
       </button>
@@ -118,7 +119,7 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
         id="menu-toggle"
         class="burger md:hidden size-10 flex flex-col items-start justify-center gap-[5px] pl-[11px]"
         type="button"
-        aria-label="打开或关闭菜单"
+        aria-label={t('nav.toggleMenu')}
         aria-expanded="false"
         aria-controls="menu-panel"
       >
@@ -136,7 +137,7 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
   class="md:hidden fixed inset-0 z-[9] bg-primary opacity-0 invisible pointer-events-none transition-opacity duration-200"
   aria-hidden="true"
 >
-  <nav class="h-full flex flex-col items-center justify-center gap-1 px-8" aria-label="Mobile navigation">
+  <nav class="h-full flex flex-col items-center justify-center gap-1 px-8" aria-label={t('nav.mobile')}>
     {
       menuItems.map((menu) => (
         <a

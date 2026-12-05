@@ -18,6 +18,7 @@ import ActionAside from '@/components/post/ActionAside.astro'
 import ShareDialogs from '@/components/post/ShareDialogs.astro'
 import { sponsor } from '@/config.json'
 import PostCopyright from '@/components/post/PostCopyright.astro'
+import { t } from '@/i18n'
 
 export const getStaticPaths = (async () => {
   const sortedPosts = await getSortedPosts()
@@ -119,7 +120,7 @@ const lastMod = current.data.lastMod || current.data.date
     </div>
     <div class="hidden lg:block" data-pagefind-ignore>
       <aside class="sticky top-20">
-        <SectionBlock title="目录">
+        <SectionBlock title={t('post.toc')}>
           <PostToc headings={headings} />
           <hr class="my-2 border-primary max-w-[100px]" />
           <ReadingProgress />
@@ -133,7 +134,7 @@ const lastMod = current.data.lastMod || current.data.date
         <div class="flex justify-end lg:hidden">
           <button
             type="button"
-            aria-label="Share this post"
+            aria-label={t('post.sharePost')}
             class="size-10 grid place-items-center text-xl hover:text-accent"
             data-share-open
           >
@@ -142,7 +143,7 @@ const lastMod = current.data.lastMod || current.data.date
           {sponsor.wechat && (
             <button
               type="button"
-              aria-label="Donate to author"
+              aria-label={t('post.donate')}
               class="size-10 grid place-items-center text-xl hover:text-accent"
               data-donate-open
             >

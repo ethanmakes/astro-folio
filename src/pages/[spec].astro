@@ -12,6 +12,7 @@ import ProjectList from '@/components/ProjectList.astro'
 import ReadingProgress from '@/components/post/ReadingProgress.astro'
 import PostToc from '@/components/post/PostToc.astro'
 import { Comments } from '@/components/comment'
+import { t } from '@/i18n'
 
 export const getStaticPaths = (async () => {
   const specList = await getCollection('spec')
@@ -82,7 +83,7 @@ const isMdContentEmpty = (md.body ?? '').trim().length === 0
         </div>
         <div class="hidden lg:block" data-pagefind-ignore>
           <aside class="sticky top-20">
-            <SectionBlock title="目录">
+            <SectionBlock title={t('post.toc')}>
               <PostToc headings={headings} />
               <hr class="my-2 border-primary max-w-[100px]" />
               <ReadingProgress />

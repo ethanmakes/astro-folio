@@ -4,6 +4,7 @@ import { getAllTags, getNewestPosts, slugify } from '@/utils/content'
 import PageLayout from '@/layouts/PageLayout.astro'
 import Timeline from '@/components/Timeline.astro'
 import Highlight from '@/components/Highlight.astro'
+import { t } from '@/i18n'
 
 export const getStaticPaths = (async () => {
   const allTags = await getAllTags()
@@ -33,13 +34,13 @@ const newestPosts = await getNewestPosts().then((posts) => {
 })
 ---
 
-<PageLayout title={`标签 · ${tag.name}`}>
+<PageLayout title={t('tag.pageTitle', { name: tag.name })}>
   <div class="max-w-[800px] mx-auto px-4 py-16">
     <header class="space-y-4 mb-8">
       <h1 class="text-4xl font-bold">
-        标签：<Highlight>{tag.name}</Highlight>
+        {t('tag.heading')}<Highlight>{tag.name}</Highlight>
       </h1>
-      <p>共有 {tag.count} 篇文章。</p>
+      <p>{t('category.postCount', { count: tag.count })}</p>
     </header>
     <Timeline posts={newestPosts} />
   </div>

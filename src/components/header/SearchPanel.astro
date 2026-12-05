@@ -3,29 +3,43 @@
 // 行为与原版一致：Ctrl/Cmd+K 或点击搜索按钮打开，输入 350ms 防抖搜索，结果结构不变。
 // 外观按 Folio 设计语言重做：居中弹窗（移动端顶部展开）、主题变量配色、accent 高亮、
 // iconfont 图标、中文文案；结果列表自渲染（pagefind 低层 API），无 pagefind 品牌露出。
+// 客户端字符串挂在 <dialog> 的 data-* 属性上（模板含 {keyword} / {count} 占位符，
+// 脚本内插值），整份词典不进客户端 JS。
+import { t } from '@/i18n'
 ---
 
-<dialog id="search-dialog" data-dev={import.meta.env.DEV}>
+<dialog
+  id="search-dialog"
+  data-dev={import.meta.env.DEV}
+  data-msg-unavailable-title={t('search.unavailableTitle')}
+  data-msg-unavailable-sub={t('search.unavailableSub')}
+  data-msg-searching={t('search.searching')}
+  data-msg-initial-title={t('search.initialTitle')}
+  data-msg-initial-sub={t('search.initialSub')}
+  data-msg-no-results={t('search.noResults')}
+  data-msg-no-results-hint={t('search.noResultsHint')}
+  data-msg-result-count={t('search.resultCount')}
+>
   <div id="search-panel">
     <div class="search-head">
       <i class="iconfont icon-search search-head-icon" aria-hidden="true"></i>
       <input
         id="search-input"
         type="text"
-        placeholder="搜索文章…"
-        aria-label="搜索文章"
+        placeholder={t('search.placeholder')}
+        aria-label={t('search.ariaLabel')}
         maxlength="64"
         autocomplete="off"
       />
-      <button type="button" class="search-close" aria-label="关闭搜索">
+      <button type="button" class="search-close" aria-label={t('search.close')}>
         <i class="iconfont icon-close" aria-hidden="true"></i>
       </button>
     </div>
     <div id="search-results" aria-live="polite"></div>
     <div class="search-foot" aria-hidden="true">
-      <span class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
-      <span class="search-hint"><kbd>Enter</kbd> 打开</span>
-      <span class="search-hint"><kbd>Esc</kbd> 关闭</span>
+      <span class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> {t('search.hintSelect')}</span>
+      <span class="search-hint"><kbd>Enter</kbd> {t('search.hintOpen')}</span>
+      <span class="search-hint"><kbd>Esc</kbd> {t('search.hintClose')}</span>
     </div>
   </div>
 </dialog>
@@ -345,6 +359,17 @@
     const closeBtn = dialog.querySelector('.search-close') as HTMLButtonElement | null
     const dlg = dialog
     const isDev = dialog.dataset.dev === 'true'
+    // 文案模板来自 <dialog> 的 data-* 属性（服务端按当前语言渲染），脚本只做插值
+    const msg = {
+      unavailableTitle: dialog.dataset.msgUnavailableTitle ?? '',
+      unavailableSub: dialog.dataset.msgUnavailableSub ?? '',
+      searching: dialog.dataset.msgSearching ?? '',
+      initialTitle: dialog.dataset.msgInitialTitle ?? '',
+      initialSub: dialog.dataset.msgInitialSub ?? '',
+      noResults: dialog.dataset.msgNoResults ?? '',
+      noResultsHint: dialog.dataset.msgNoResultsHint ?? '',
+      resultCount: dialog.dataset.msgResultCount ?? '',
+    }
 
     let keyword = ''
     let results: PagefindResultData[] = []
@@ -373,26 +398,22 @@
     function render() {
       activeIndex = -1
       if (isDev) {
-        resultsBox.innerHTML = stateWrap(
-          'icon-flask',
-          '搜索暂不可用',
-          '该功能基于 pagefind，请在构建后再次尝试。',
-        )
+        resultsBox.innerHTML = stateWrap('icon-flask', msg.unavailableTitle, msg.unavailableSub)
         return
       }
       if (isLoading) {
-        resultsBox.innerHTML = stateWrap('icon-loader', '正在搜索…', '', true)
+        resultsBox.innerHTML = stateWrap('icon-loader', msg.searching, '', true)
         return
       }
       if (keyword.length === 0) {
-        resultsBox.innerHTML = stateWrap('icon-search', '搜索全站文章', '输入关键词开始搜索')
+        resultsBox.innerHTML = stateWrap('icon-search', msg.initialTitle, msg.initialSub)
         return
       }
       if (results.length === 0) {
         resultsBox.innerHTML = stateWrap(
           'icon-ghost',
-          `没有找到与「${escapeHtml(keyword)}」相关的内容`,
-          '试试更短或更常见的关键词',
+          msg.noResults.replace('{keyword}', escapeHtml(keyword)),
+          msg.noResultsHint,
         )
         return
       }
@@ -404,7 +425,7 @@
           </a>`,
         )
         .join('')
-      resultsBox.innerHTML = `<div class="search-count">共 ${results.length} 条结果</div>${items}`
+      resultsBox.innerHTML = `<div class="search-count">${msg.resultCount.replace('{count}', String(results.length))}</div>${items}`
       resultsBox.querySelectorAll('[data-search-result]').forEach((a, i) => {
         a.addEventListener('click', () => dlg.close())
         a.addEventListener('mouseenter', () => setActive(i))

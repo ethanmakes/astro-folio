@@ -4,17 +4,18 @@ import Highlight from '@/components/Highlight.astro'
 import PageLayout from '@/layouts/PageLayout.astro'
 import { getNewestPosts } from '@/utils/content'
 import TimelineProgress from '@/components/TimelineProgress.astro'
+import { t } from '@/i18n'
 
 const newestPosts = await getNewestPosts()
 ---
 
-<PageLayout title="归档">
+<PageLayout title={t('archive.title')}>
   <div class="max-w-[800px] mx-auto px-4 py-16">
     <header class="space-y-4 mb-8">
       <h1 class="text-4xl font-bold">
-        <Highlight>归档</Highlight>
+        <Highlight>{t('archive.title')}</Highlight>
       </h1>
-      <p>共产出 {newestPosts.length} 篇文章，再接再厉。</p>
+      <p>{t('archive.published', { count: newestPosts.length })}</p>
       <hr class="w-[100px] border-primary" />
       <TimelineProgress />
     </header>

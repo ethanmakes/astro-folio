@@ -1,6 +1,7 @@
 ---
 import { author, footer } from '@/config.json'
 import { getAllPostsWordCount } from '@/utils/content'
+import { t } from '@/i18n'
 import RunningDays from './RunningDays.astro'
 import Link from './Link.astro'
 
@@ -31,13 +32,13 @@ const wordCountStr = (wordCount / 1000).toFixed(1) + 'k'
       </Link>
       <Link href="/sitemap-index.xml">
         <i class="iconfont icon-map"></i>
-        <span>站点地图</span>
+        <span>{t('footer.sitemap')}</span>
       </Link>
     </div>
     <div>
       <RunningDays />
       <span class="select-none opacity-50">|</span>
-      <span>共嘚嘚了 {wordCountStr} 字</span>
+      <span>{t('footer.wordCount', { count: wordCountStr })}</span>
     </div>
   </div>
 </footer>

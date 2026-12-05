@@ -7,12 +7,13 @@
 // 图标显隐由 <html data-theme-mode> 驱动（ThemeLoader 首屏即写入，
 // applyThemeMode 每次切换时同步），哪支图标可见全由 CSS 决定。
 // system 档跟随系统主题变化的监听也在本文件脚本里（原 ThemeSwitch 逻辑）。
+import { t } from '@/i18n'
 ---
 
 <button
   class="theme-cycler size-10 md:size-11 flex items-center justify-center text-[19px] md:text-lg hover:text-accent transition-colors"
   type="button"
-  aria-label="切换主题（浅色 / 跟随系统 / 深色，轮换）"
+  aria-label={t('theme.toggle')}
 >
   <i class="iconfont icon-sun tc-icon tc-light" aria-hidden="true"></i>
   <i class="iconfont icon-computer tc-icon tc-system" aria-hidden="true"></i>

@@ -2,6 +2,9 @@
 // 代码块复制按钮：由 MarkdownLayout 引入，脚本为正文每个 .code-block 注入一个
 // 右上角复制按钮。桌面（hover + fine pointer）默认隐藏，hover / focus-within
 // 时淡入；触屏常显。点击走 navigator.clipboard，成功后就地显示「copied」。
+// 注意：带 define:vars 的 <script> 按 JS 检查（不接受 TS 注解/泛型），
+// 所以本脚本写成纯 JS，timer 的类型用 JSDoc 标注。
+import { t } from '@/i18n'
 ---
 
 <style is:global>
@@ -49,13 +52,13 @@
   }
 </style>
 
-<script>
+<script define:vars={{ copyLabel: t('post.copy'), copiedLabel: t('post.copied'), copyAriaLabel: t('post.copyCode') }}>
   import { copyText } from '@/utils/clipboard'
 
   const REVERT_MS = 1600
 
   function initCodeCopy() {
-    const blocks = document.querySelectorAll<HTMLElement>('#markdown-wrapper .code-block')
+    const blocks = document.querySelectorAll('#markdown-wrapper .code-block')
     blocks.forEach((block) => {
       if (block.querySelector(':scope > .code-copy-btn')) return
       const code = block.querySelector('pre code')
@@ -64,18 +67,19 @@
       const btn = document.createElement('button')
       btn.type = 'button'
       btn.className = 'code-copy-btn'
-      btn.textContent = 'copy'
-      btn.setAttribute('aria-label', 'copy code')
+      btn.textContent = copyLabel
+      btn.setAttribute('aria-label', copyAriaLabel)
 
-      let timer: number | undefined
+      /** @type {number | undefined} */
+      let timer
       btn.addEventListener('click', async () => {
         const ok = await copyText(code.textContent ?? '')
         if (!ok) return
-        btn.textContent = 'copied'
+        btn.textContent = copiedLabel
         btn.classList.add('is-copied')
         window.clearTimeout(timer)
         timer = window.setTimeout(() => {
-          btn.textContent = 'copy'
+          btn.textContent = copyLabel
           btn.classList.remove('is-copied')
         }, REVERT_MS)
       })

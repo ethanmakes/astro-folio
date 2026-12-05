@@ -4,6 +4,7 @@
 import { hero } from '@/config.json'
 import SocialList from './SocialList.astro'
 import { withBase } from '@/utils/url'
+import { t } from '@/i18n'
 import { getSortedPosts, getAllPostsWordCount, getAllCategories } from '@/utils/content'
 
 const posts = await getSortedPosts()
@@ -27,15 +28,15 @@ const wordCountStr = wordCount.toLocaleString('en-US')
   <div class="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
     <p class="flex flex-wrap items-center gap-x-3 text-[13px] tracking-wide text-secondary">
       <span>
-        <span class="font-semibold text-primary tabular-nums">{posts.length}</span> 篇文章
+        <span class="font-semibold text-primary tabular-nums">{posts.length}</span> {t('hero.postsUnit')}
       </span>
       <span aria-hidden="true" class="text-zinc-300 dark:text-zinc-600">/</span>
       <span>
-        <span class="font-semibold text-primary tabular-nums">{wordCountStr}</span> 字
+        <span class="font-semibold text-primary tabular-nums">{wordCountStr}</span> {t('hero.wordsUnit')}
       </span>
       <span aria-hidden="true" class="text-zinc-300 dark:text-zinc-600">/</span>
       <span>
-        <span class="font-semibold text-primary tabular-nums">{categories.length}</span> 个分类
+        <span class="font-semibold text-primary tabular-nums">{categories.length}</span> {t('hero.categoriesUnit')}
       </span>
     </p>
     <SocialList />
@@ -51,7 +52,7 @@ const wordCountStr = wordCount.toLocaleString('en-US')
     </div>
   </div>
 
-  <nav aria-label="文章分类" class="mt-4 flex flex-wrap items-baseline gap-x-7 gap-y-2">
+  <nav aria-label={t('hero.categoriesLabel')} class="mt-4 flex flex-wrap items-baseline gap-x-7 gap-y-2">
     {
       categories.map((category) => (
         <a class="masthead-cat-link text-sm transition-colors" href={withBase(`/categories/${category.slug}`)}>

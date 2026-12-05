@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 import { withBase } from '@/utils/url'
+import { t } from '@/i18n'
 
 interface Props {
   name: string
@@ -11,11 +12,11 @@ interface Props {
 const { name, posts, currentId } = Astro.props
 ---
 
-<nav class="rounded-lg border border-primary px-5 py-4" aria-label={`系列：${name}`}>
+<nav class="rounded-lg border border-primary px-5 py-4" aria-label={t('post.seriesAriaLabel', { name })}>
   <div class="flex items-baseline gap-2">
-    <span class="text-xs tracking-widest text-secondary">系列</span>
+    <span class="text-xs tracking-widest text-secondary">{t('post.series')}</span>
     <span class="font-semibold">{name}</span>
-    <span class="text-xs text-secondary">共 {posts.length} 篇</span>
+    <span class="text-xs text-secondary">{t('post.seriesCount', { count: posts.length })}</span>
   </div>
   <ol class="mt-3 space-y-1.5">
     {
@@ -29,7 +30,7 @@ const { name, posts, currentId } = Astro.props
             {isCurrent ? (
               <span class="text-accent font-semibold" aria-current="page">
                 {post.data.title}
-                <span class="ml-1.5 text-xs font-normal text-secondary">（本篇）</span>
+                <span class="ml-1.5 text-xs font-normal text-secondary">{t('post.thisPost')}</span>
               </span>
             ) : (
               <a class="hover:text-accent" href={withBase(`/posts/${post.id}`)}>
