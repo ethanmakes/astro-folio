@@ -4,6 +4,11 @@
 // 时淡入；触屏常显。点击走 navigator.clipboard，成功后就地显示「copied」。
 // 注意：带 define:vars 的 <script> 按 JS 检查（不接受 TS 注解/泛型），
 // 所以本脚本写成纯 JS，timer 的类型用 JSDoc 标注。
+// 同理，define:vars 脚本不经 Astro 打包（原样内联输出），脚本内禁止 import：
+// 曾 import '@/utils/clipboard' 导致整段脚本在浏览器里 SyntaxError、复制按钮
+// 从不生成（2026-12-08 修复）。copyText 改为下方内联实现，语义与
+// src/utils/clipboard.ts 保持一致（Clipboard API 优先、execCommand 兜底、
+// 返回是否写入成功），改那边时记得同步这边。
 import { t } from '@/i18n'
 ---
 
@@ -53,7 +58,28 @@ import { t } from '@/i18n'
 </style>
 
 <script define:vars={{ copyLabel: t('post.copy'), copiedLabel: t('post.copied'), copyAriaLabel: t('post.copyCode') }}>
-  import { copyText } from '@/utils/clipboard'
+  // 内联实现（与 src/utils/clipboard.ts 同步）：本脚本带 define:vars、不经打包，禁止 import。
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return true
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      let ok = false
+      try {
+        ok = document.execCommand('copy')
+      } catch {
+        ok = false
+      }
+      ta.remove()
+      return ok
+    }
+  }
 
   const REVERT_MS = 1600
 
