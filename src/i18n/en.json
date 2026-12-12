@@ -1,1 +1,125 @@
-{"archive":{"dayPassed":"{percent}% of today has passed","published":"{count} posts published so far. Keep going!","title":"Archives","todayIs":"Today is day {day} of {year}","yearPassed":"{percent}% of the year has passed"},"category":{"count":"{count} categories in total.","heading":"Category:","pageTitle":"Category · {name}","postCount":"{count} posts in total.","title":"Categories","uncategorized":"Uncategorized"},"comments":{"label":"Comments"},"footer":{"notLaunched":"Oops! The site hasn't launched yet","runningDays":"Running for {days} days","sitemap":"Sitemap","wordCount":"Total {count} words written"},"friend":{"avatarAlt":"Friend avatar: {name}"},"hero":{"categoriesLabel":"Post categories","categoriesUnit":"categories","postsUnit":"posts","wordsUnit":"words"},"home":{"categories":"Categories","hotTags":"Popular tags","latest":"Latest posts","moreTags":"More tags","noCategories":"The author hasn't bothered with categories 🤪","noTags":"The author hasn't prepared any tags 😦"},"markdown":{"footnoteBackLabel":"Back to text","footnoteLabel":"Footnotes","spoilerTitle":"You know too much"},"nav":{"avatarAlt":"Site owner avatar","backToTop":"Back to top","homeTitle":"Nav to home","main":"Main navigation","mobile":"Mobile navigation","search":"Search","toggleMenu":"Toggle menu"},"notFound":{"backHome":"Back to home","message":"Sorry, this link is broken. Something may have been deleted or moved. Either way, there's nothing to see here.","title":"Not Found"},"post":{"articleLinkCopied":"Article link copied","authorLabel":"Author:","continueReading":"Continue reading","copied":"copied","copiedToClipboard":"Copied to clipboard","copy":"copy","copyCode":"Copy code","copyFailed":"Copy failed. Please copy it manually.","copyLink":"Copy link","copyUrl":"[Copy]","donate":"Donate to author","donateQrAlt":"WeChat donation QR code","donateThanks":"Thank you for your support — it means the world to me.","edited":"(Edited)","lastModLabel":"Last modified:","licenseNotice":"For commercial use, please contact the site owner for authorization. For non-commercial use, please credit the source and link to this article. You are free to copy and redistribute the work in any medium or format, and remix and build upon it, but derivative works must be distributed under the same license.","licenseSuffix":".","licenseThisWork":"This work is licensed under","lightboxClose":"Close","lightboxLabel":"Image viewer","lightboxNext":"Next image","lightboxPrev":"Previous image","linkLabel":"Link:","nextPage":"Next page","outdated":"This post was last modified on {date}, and some of its content may no longer apply. Contact the author if you have questions.","prevPage":"Previous page","progress":"Progress","readingMinutes":"{minutes} min","series":"Series","seriesAriaLabel":"Series: {name}","seriesCount":"{count} posts","sharePost":"Share this post","shareTitle":"Share this content","shareTwitter":"Share to Twitter","shareVia":"Share via…","thisPost":"(This post)","titleLabel":"Title:","toc":"Contents","words":"{words} words"},"project":{"coverAlt":"Project cover: {name}"},"search":{"ariaLabel":"Search posts","close":"Close search","hintClose":"Close","hintOpen":"Open","hintSelect":"Select","initialSub":"Type a keyword to start searching","initialTitle":"Search all posts","noResults":"No results for “{keyword}”","noResultsHint":"Try shorter or more common keywords","placeholder":"Search posts…","resultCount":"{count} results","searching":"Searching…","unavailableSub":"This feature uses pagefind. Try again after building.","unavailableTitle":"Search unavailable"},"tag":{"cloud":"Tag cloud","count":"{count} tags in total.","heading":"Tag:","pageTitle":"Tag · {name}","title":"Tags"},"theme":{"toggle":"Switch theme (light / system / dark, cycles)"}}
+{
+  "archive": {
+    "dayPassed": "{percent}% of today has passed",
+    "published": "{count} posts published so far. Keep going!",
+    "title": "Archives",
+    "todayIs": "Today is day {day} of {year}",
+    "yearPassed": "{percent}% of the year has passed"
+  },
+  "category": {
+    "count": "{count} categories in total.",
+    "heading": "Category:",
+    "pageTitle": "Category · {name}",
+    "postCount": "{count} posts in total.",
+    "title": "Categories",
+    "uncategorized": "Uncategorized"
+  },
+  "comments": { "label": "Comments" },
+  "footer": {
+    "notLaunched": "Oops! The site hasn't launched yet",
+    "runningDays": "Running for {days} days",
+    "sitemap": "Sitemap",
+    "wordCount": "Total {count} words written"
+  },
+  "friend": { "avatarAlt": "Friend avatar: {name}" },
+  "hero": {
+    "categoriesLabel": "Post categories",
+    "categoriesUnit": "categories",
+    "postsUnit": "posts",
+    "wordsUnit": "words"
+  },
+  "home": {
+    "categories": "Categories",
+    "hotTags": "Popular tags",
+    "latest": "Latest posts",
+    "moreTags": "More tags",
+    "noCategories": "The author hasn't bothered with categories 🤪",
+    "noTags": "The author hasn't prepared any tags 😦"
+  },
+  "markdown": {
+    "footnoteBackLabel": "Back to text",
+    "footnoteLabel": "Footnotes",
+    "spoilerTitle": "You know too much"
+  },
+  "nav": {
+    "avatarAlt": "Site owner avatar",
+    "backToTop": "Back to top",
+    "homeTitle": "Nav to home",
+    "main": "Main navigation",
+    "mobile": "Mobile navigation",
+    "search": "Search",
+    "toggleMenu": "Toggle menu"
+  },
+  "notFound": {
+    "backHome": "Back to home",
+    "message": "Sorry, this link is broken. Something may have been deleted or moved. Either way, there's nothing to see here.",
+    "title": "Not Found"
+  },
+  "post": {
+    "articleLinkCopied": "Article link copied",
+    "authorLabel": "Author:",
+    "continueReading": "Continue reading",
+    "copied": "copied",
+    "copiedToClipboard": "Copied to clipboard",
+    "copy": "copy",
+    "copyCode": "Copy code",
+    "copyFailed": "Copy failed. Please copy it manually.",
+    "copyLink": "Copy link",
+    "copyUrl": "[Copy]",
+    "donate": "Donate to author",
+    "donateQrAlt": "WeChat donation QR code",
+    "donateThanks": "Thank you for your support — it means the world to me.",
+    "edited": "(Edited)",
+    "justNow": "just now",
+    "lastModLabel": "Last modified:",
+    "licenseNotice": "For commercial use, please contact the site owner for authorization. For non-commercial use, please credit the source and link to this article. You are free to copy and redistribute the work in any medium or format, and remix and build upon it, but derivative works must be distributed under the same license.",
+    "licenseSuffix": ".",
+    "licenseThisWork": "This work is licensed under",
+    "lightboxClose": "Close",
+    "lightboxLabel": "Image viewer",
+    "lightboxNext": "Next image",
+    "lightboxPrev": "Previous image",
+    "linkLabel": "Link:",
+    "nextPage": "Next page",
+    "outdated": "This post was last modified on {date}, and some of its content may no longer apply. Contact the author if you have questions.",
+    "prevPage": "Previous page",
+    "progress": "Progress",
+    "readingMinutes": "{minutes} min",
+    "series": "Series",
+    "seriesAriaLabel": "Series: {name}",
+    "seriesCount": "{count} posts",
+    "sharePost": "Share this post",
+    "shareTitle": "Share this content",
+    "shareTwitter": "Share to Twitter",
+    "shareVia": "Share via…",
+    "thisPost": "(This post)",
+    "titleLabel": "Title:",
+    "toc": "Contents",
+    "words": "{words} words"
+  },
+  "project": { "coverAlt": "Project cover: {name}" },
+  "search": {
+    "ariaLabel": "Search posts",
+    "close": "Close search",
+    "hintClose": "Close",
+    "hintOpen": "Open",
+    "hintSelect": "Select",
+    "initialSub": "Type a keyword to start searching",
+    "initialTitle": "Search all posts",
+    "noResults": "No results for “{keyword}”",
+    "noResultsHint": "Try shorter or more common keywords",
+    "placeholder": "Search posts…",
+    "resultCount": "{count} results",
+    "searching": "Searching…",
+    "unavailableSub": "This feature uses pagefind. Try again after building.",
+    "unavailableTitle": "Search unavailable"
+  },
+  "tag": {
+    "cloud": "Tag cloud",
+    "count": "{count} tags in total.",
+    "heading": "Tag:",
+    "pageTitle": "Tag · {name}",
+    "title": "Tags"
+  },
+  "theme": { "toggle": "Switch theme (light / system / dark, cycles)" }
+}

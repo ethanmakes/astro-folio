@@ -4,7 +4,12 @@
 import type { Locale } from '@/i18n'
 
 // 获取两个日期的相对时间；超过 10 天返回 null，调用方回落到格式化日期
-export function getRelativeTime(startDate: Date, lang: Locale, endDate = new Date()) {
+export function getRelativeTime(
+  startDate: Date,
+  lang: Locale,
+  justNow?: string,
+  endDate = new Date(),
+) {
   const diffSeconds = Math.floor((endDate.getTime() - startDate.getTime()) / 1000)
   if (diffSeconds < 0) {
     return null
@@ -12,7 +17,7 @@ export function getRelativeTime(startDate: Date, lang: Locale, endDate = new Dat
   const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' })
   const diffMinutes = Math.floor(diffSeconds / 60)
   if (diffMinutes < 10) {
-    return rtf.format(0, 'minute')
+    return justNow || rtf.format(0, 'minute')
   }
   if (diffMinutes < 60) {
     return rtf.format(-diffMinutes, 'minute')
