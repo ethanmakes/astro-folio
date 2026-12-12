@@ -41,31 +41,36 @@ const pathName = strippedPath === '/' ? '/' : strippedPath.replace(/\/$/, '')
 const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.link }))
 ---
 
-<header class="fixed top-0 inset-x-0 h-[64px] md:h-[80px] z-10 overflow-hidden" data-has-meta={hasMeta}>
+<header
+  class="fixed top-0 inset-x-0 h-[64px] md:h-[80px] z-10 overflow-hidden"
+  data-has-meta={hasMeta}
+>
   <div
     id="header-bg"
     class="md:hidden absolute inset-0 -z-1 border-b border-primary bg-white/70 dark:bg-zinc-800/70 backdrop-saturate-150 backdrop-blur-lg transform-gpu"
     style="opacity: 0"
-  >
-  </div>
+  ></div>
   {/* 通栏顶栏的常驻背景（md 起）：半透明 + 毛玻璃 + 底部 hairline 分隔线 */}
   <div
     class="hidden md:block absolute inset-0 -z-1 border-b border-primary bg-white/70 dark:bg-zinc-800/70 backdrop-blur-lg"
     aria-hidden="true"
-  >
-  </div>
-  <div
-    class="max-w-[1100px] h-full px-4 md:px-8 mx-auto grid grid-cols-[auto_1fr_auto]"
-  >
+  ></div>
+  <div class="max-w-[1100px] h-full px-4 md:px-8 mx-auto grid grid-cols-[auto_1fr_auto]">
     <div id="brand-cell" class="flex items-center overflow-hidden">
       {/* 品牌区（全端统一居左）：logo + 站点字标，移动端字标略小 */}
-      <a class="flex items-center gap-2 md:gap-3 shrink-0" href={withBase('/')} title={t('nav.homeTitle')}>
+      <a
+        class="flex items-center gap-2 md:gap-3 shrink-0"
+        href={withBase('/')}
+        title={t('nav.homeTitle')}
+      >
         <img
           class="size-9 md:size-[44px] select-none object-cover rounded-xl md:rounded-2xl"
           src={withBase(author.avatar)}
           alt={t('nav.avatarAlt')}
         />
-        <span class="text-[17px] md:text-[21px] font-bold leading-none tracking-tight whitespace-nowrap">{site.title}</span>
+        <span class="text-[17px] md:text-[21px] font-bold leading-none tracking-tight whitespace-nowrap">
+          {site.title}
+        </span>
       </a>
     </div>
     <div class="relative flex items-center justify-center">
@@ -73,37 +78,33 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
         {/* 横排菜单（md 起）：与品牌同行，当前页 accent 色 + 加粗 + 顶栏底部实色下划线 */}
         <nav id="header-menu-lg" class="hidden md:block h-full" aria-label={t('nav.main')}>
           <div class="flex h-full gap-10">
-            {
-              menuItems.map((menu) => (
-                <a
-                  class:list={[
-                    'relative flex items-center gap-2 px-1 text-[15px]',
-                    menu.isActive ? 'text-accent font-semibold' : 'hover:text-accent',
-                  ]}
-                  href={withBase(menu.link)}
-                >
-                  {menu.isActive && <i class:list={['iconfont menu-icon-in', menu.icon]} />}
-                  <span>{menu.name}</span>
-                  {menu.isActive && <span class="absolute inset-x-0 bottom-0 h-[2px] bg-accent" />}
-                </a>
-              ))
-            }
+            {menuItems.map((menu) => (
+              <a
+                class:list={[
+                  'relative flex items-center gap-2 px-1 text-[15px]',
+                  menu.isActive ? 'text-accent font-semibold' : 'hover:text-accent',
+                ]}
+                href={withBase(menu.link)}
+              >
+                {menu.isActive && <i class:list={['iconfont menu-icon-in', menu.icon]} />}
+                <span>{menu.name}</span>
+                {menu.isActive && <span class="absolute inset-x-0 bottom-0 h-[2px] bg-accent" />}
+              </a>
+            ))}
           </div>
         </nav>
       </div>
-      {
-        hasMeta && (
-          <div
-            id="header-meta"
-            class="absolute inset-0 z-1 flex items-center justify-between md:px-10 opacity-0 translate-y-5 pointer-events-none transition-all duration-300"
-          >
-            <div class="grow min-w-0">
-              <div class="text-secondary text-xs truncate">{description}</div>
-              <h2 class="truncate text-lg">{title}</h2>
-            </div>
+      {hasMeta && (
+        <div
+          id="header-meta"
+          class="absolute inset-0 z-1 flex items-center justify-between md:px-10 opacity-0 translate-y-5 pointer-events-none transition-all duration-300"
+        >
+          <div class="grow min-w-0">
+            <div class="text-secondary text-xs truncate">{description}</div>
+            <p class="truncate text-lg">{title}</p>
           </div>
-        )
-      }
+        </div>
+      )}
     </div>
     <div class="flex items-center justify-center md:justify-end gap-0.5 md:gap-3">
       <ThemeCycler />
@@ -137,23 +138,24 @@ const menuItems = menus.map((menu) => ({ ...menu, isActive: pathName === menu.li
   class="md:hidden fixed inset-0 z-[9] bg-primary opacity-0 invisible pointer-events-none transition-opacity duration-200"
   aria-hidden="true"
 >
-  <nav class="h-full flex flex-col items-center justify-center gap-1 px-8" aria-label={t('nav.mobile')}>
-    {
-      menuItems.map((menu) => (
-        <a
-          href={withBase(menu.link)}
-          class:list={[
-            'menu-panel-link relative px-4 py-3 text-[22px] leading-none',
-            menu.isActive ? 'text-accent font-semibold' : '',
-          ]}
-        >
-          {menu.name}
-          {menu.isActive && (
-            <span class="absolute left-1/2 -translate-x-1/2 bottom-0 h-[2px] w-6 rounded-full bg-accent" />
-          )}
-        </a>
-      ))
-    }
+  <nav
+    class="h-full flex flex-col items-center justify-center gap-1 px-8"
+    aria-label={t('nav.mobile')}
+  >
+    {menuItems.map((menu) => (
+      <a
+        href={withBase(menu.link)}
+        class:list={[
+          'menu-panel-link relative px-4 py-3 text-[22px] leading-none',
+          menu.isActive ? 'text-accent font-semibold' : '',
+        ]}
+      >
+        {menu.name}
+        {menu.isActive && (
+          <span class="absolute left-1/2 -translate-x-1/2 bottom-0 h-[2px] w-6 rounded-full bg-accent" />
+        )}
+      </a>
+    ))}
   </nav>
 </div>
 

@@ -34,7 +34,8 @@
     "latest": "最新发布",
     "moreTags": "更多标签",
     "noCategories": "作者懒得分类🤪",
-    "noTags": "作者没有准备标签😦"
+    "noTags": "作者没有准备标签😦",
+    "pageHeading": "{title} - 第 {page} 页"
   },
   "markdown": {
     "footnoteBackLabel": "返回正文",
@@ -82,6 +83,8 @@
     "linkLabel": "文章链接：",
     "nextPage": "下一页",
     "outdated": "这篇文章最后修改于 {date}，部分内容可能已经不适用，如有疑问可联系作者。",
+    "pageNumber": "第 {page} 页",
+    "pagination": "分页导航",
     "prevPage": "上一页",
     "progress": "进度",
     "readingMinutes": "{minutes} 分钟",

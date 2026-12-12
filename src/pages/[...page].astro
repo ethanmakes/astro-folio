@@ -50,16 +50,20 @@ const getPageUrl = (page: number) => {
 
 <PageLayout>
   <div>
-    {currentPage === 1 && <Hero />}
+    {currentPage === 1 ? (
+      <Hero />
+    ) : (
+      <h1 class="sr-only">
+        {t('home.pageHeading', { title: appConfig.site.title, page: currentPage })}
+      </h1>
+    )}
     <div class="max-w-[1100px] px-4 md:px-8 pt-12 pb-20 lg:pt-16 mx-auto grid lg:grid-cols-[auto_300px] gap-10">
       <div class="min-w-0">
         <SectionBlock title={t('home.latest')}>
           <PostList posts={data} />
-          {
-            totalPage > 1 && (
-              <PostPagination current={currentPage} total={totalPage} getPageUrl={getPageUrl} />
-            )
-          }
+          {totalPage > 1 && (
+            <PostPagination current={currentPage} total={totalPage} getPageUrl={getPageUrl} />
+          )}
         </SectionBlock>
       </div>
       <div>
@@ -69,15 +73,13 @@ const getPageUrl = (page: number) => {
           </SectionBlock>
           <SectionBlock title={t('home.hotTags')}>
             <TagList tags={hotTags} />
-            {
-              allTags.length > hotTags.length && (
-                <div class="mt-2 text-right">
-                  <a class="text-sm text-secondary hover:text-accent" href={withBase('/tags')}>
-                    {t('home.moreTags')} <i class="iconfont icon-arrow-right" />
-                  </a>
-                </div>
-              )
-            }
+            {allTags.length > hotTags.length && (
+              <div class="mt-2 text-right">
+                <a class="text-sm text-secondary hover:text-accent" href={withBase('/tags')}>
+                  {t('home.moreTags')} <i class="iconfont icon-arrow-right" />
+                </a>
+              </div>
+            )}
           </SectionBlock>
         </aside>
       </div>

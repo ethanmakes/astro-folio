@@ -22,19 +22,33 @@ const deedLang = lang === 'zh-CN' ? 'zh' : 'en'
 ---
 
 <section class="text-xs leading-loose text-secondary">
-  <p>{t('post.titleLabel')}{title}</p>
-  <p>{t('post.authorLabel')}{author.name}</p>
+  <p>
+    {t('post.titleLabel')}
+    {title}
+  </p>
+  <p>
+    {t('post.authorLabel')}
+    {author.name}
+  </p>
   <p class="break-all">
-    <span>{t('post.linkLabel')}{url}</span>
-    <span
-      role="button"
-      class="cursor-pointer select-none"
+    <span>
+      {t('post.linkLabel')}
+      {url}
+    </span>
+    <button
+      type="button"
+      class="cursor-pointer select-none hover:text-accent"
       data-copy-url={url}
       data-msg-success={t('post.articleLinkCopied')}
       data-msg-error={t('post.copyFailed')}
-    >{t('post.copyUrl')}</span>
+    >
+      {t('post.copyUrl')}
+    </button>
   </p>
-  <p>{t('post.lastModLabel')}{lastModStr}</p>
+  <p>
+    {t('post.lastModLabel')}
+    {lastModStr}
+  </p>
   <hr class="my-3 border-primary" />
   <div>
     <p>

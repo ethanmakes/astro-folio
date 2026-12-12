@@ -23,29 +23,30 @@ if (current < total)
   items.push({ isButton: true, page: current + 1, icon: 'right', label: t('post.nextPage') })
 ---
 
-<div class="mt-12 flex items-center justify-center gap-2">
-  {
-    items.map((item) => {
-      if (item.isButton) {
-        return (
-          <a
-            class="size-8 rounded-lg flex items-center justify-center transition-bg-color duration-200  hover:bg-accent/20 select-none"
-            href={getPageUrl(item.page!)}
-            aria-label={item.label}
-          >
-            {item.icon ? <i class={`iconfont icon-${item.icon}`} /> : item.page}
-          </a>
-        )
-      } else {
-        return (
-          <span
-            class="size-8 rounded-lg flex items-center justify-center cursor-default select-none"
-            class:list={[{ 'text-white bg-accent dark:text-black': item.page === current }]}
-          >
-            {item.icon ? <i class={`iconfont icon-${item.icon}`} /> : item.page}
-          </span>
-        )
-      }
-    })
-  }
-</div>
+<nav class="mt-12 flex items-center justify-center gap-2" aria-label={t('post.pagination')}>
+  {items.map((item) => {
+    if (item.isButton) {
+      return (
+        <a
+          class="size-8 rounded-lg flex items-center justify-center transition-bg-color duration-200 hover:bg-accent/20 select-none"
+          href={getPageUrl(item.page!)}
+          aria-label={item.label ?? t('post.pageNumber', { page: item.page! })}
+        >
+          {item.icon ? <i class={`iconfont icon-${item.icon}`} aria-hidden="true" /> : item.page}
+        </a>
+      )
+    } else {
+      const isCurrent = item.page === current
+      return (
+        <span
+          class="size-8 rounded-lg flex items-center justify-center cursor-default select-none"
+          class:list={[{ 'text-white bg-accent dark:text-black': isCurrent }]}
+          aria-current={isCurrent ? 'page' : undefined}
+          aria-hidden={item.icon ? 'true' : undefined}
+        >
+          {item.icon ? <i class={`iconfont icon-${item.icon}`} aria-hidden="true" /> : item.page}
+        </span>
+      )
+    }
+  })}
+</nav>
