@@ -25,9 +25,16 @@ const title = await input({
   message: '请输入文章标题',
 })
 
+const now = new Date()
+const localDate = [
+  now.getFullYear(),
+  String(now.getMonth() + 1).padStart(2, '0'),
+  String(now.getDate()).padStart(2, '0'),
+].join('-')
+
 const content = `---
 title: ${title}
-date: ${new Date().toISOString()}
+date: ${localDate}
 tags: []
 comments: true
 draft: false
