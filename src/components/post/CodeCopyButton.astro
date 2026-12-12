@@ -1,16 +1,19 @@
 ---
 // 代码块复制按钮：由 MarkdownLayout 引入，脚本为正文每个 .code-block 注入一个
 // 右上角复制按钮。桌面（hover + fine pointer）默认隐藏，hover / focus-within
-// 时淡入；触屏常显。点击走 navigator.clipboard，成功后就地显示「copied」。
-// 注意：带 define:vars 的 <script> 按 JS 检查（不接受 TS 注解/泛型），
-// 所以本脚本写成纯 JS，timer 的类型用 JSDoc 标注。
-// 同理，define:vars 脚本不经 Astro 打包（原样内联输出），脚本内禁止 import：
-// 曾 import '@/utils/clipboard' 导致整段脚本在浏览器里 SyntaxError、复制按钮
-// 从不生成（2026-12-08 修复）。copyText 改为下方内联实现，语义与
-// src/utils/clipboard.ts 保持一致（Clipboard API 优先、execCommand 兜底、
-// 返回是否写入成功），改那边时记得同步这边。
+// 时淡入；触屏常显。点击复用 src/utils/clipboard.ts 的 copyText，成功后就地显示「已复制」。
+// 文案通过隐藏节点的 data-* 属性从服务端传入，避免使用 define:vars（define:vars 会让
+// 脚本退化为内联 IIFE：既无法 import，又会在 View Transitions 切页时重复注册监听）。
 import { t } from '@/i18n'
 ---
+
+<span
+  id="code-copy-i18n"
+  hidden
+  data-copy={t('post.copy')}
+  data-copied={t('post.copied')}
+  data-aria={t('post.copyCode')}
+></span>
 
 <style is:global>
   .markdown .code-copy-btn {
@@ -57,34 +60,18 @@ import { t } from '@/i18n'
   }
 </style>
 
-<script define:vars={{ copyLabel: t('post.copy'), copiedLabel: t('post.copied'), copyAriaLabel: t('post.copyCode') }}>
-  // 内联实现（与 src/utils/clipboard.ts 同步）：本脚本带 define:vars、不经打包，禁止 import。
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text)
-      return true
-    } catch {
-      const ta = document.createElement('textarea')
-      ta.value = text
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      let ok = false
-      try {
-        ok = document.execCommand('copy')
-      } catch {
-        ok = false
-      }
-      ta.remove()
-      return ok
-    }
-  }
+<script>
+  import { copyText } from '@/utils/clipboard'
 
   const REVERT_MS = 1600
 
   function initCodeCopy() {
-    const blocks = document.querySelectorAll('#markdown-wrapper .code-block')
+    const i18nEl = document.getElementById('code-copy-i18n')
+    const copyLabel = i18nEl?.dataset.copy ?? 'Copy'
+    const copiedLabel = i18nEl?.dataset.copied ?? 'Copied'
+    const copyAriaLabel = i18nEl?.dataset.aria ?? 'Copy code'
+
+    const blocks = document.querySelectorAll<HTMLElement>('#markdown-wrapper .code-block')
     blocks.forEach((block) => {
       if (block.querySelector(':scope > .code-copy-btn')) return
       const code = block.querySelector('pre code')
@@ -96,8 +83,7 @@ import { t } from '@/i18n'
       btn.textContent = copyLabel
       btn.setAttribute('aria-label', copyAriaLabel)
 
-      /** @type {number | undefined} */
-      let timer
+      let timer: number | undefined
       btn.addEventListener('click', async () => {
         const ok = await copyText(code.textContent ?? '')
         if (!ok) return

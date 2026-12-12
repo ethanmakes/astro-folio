@@ -15,10 +15,18 @@ const themeUrl = new URL(withBase('/giscus/folio-auto.css'), Astro.url).href
 const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.categoryId
 ---
 
-{
-  enabled && (
+{enabled && (
+  <>
     <section class="mt-12" aria-label={t('comments.label')}>
-      <div id="giscus-container" />
+      <div
+        id="giscus-container"
+        data-repo={giscus.repo}
+        data-repo-id={giscus.repoId}
+        data-category={giscus.category}
+        data-category-id={giscus.categoryId}
+        data-theme={themeUrl}
+        data-lang={lang}
+      />
     </section>
     <style is:global>
       /* 把站点明暗传给评论 iframe：color-scheme 决定 iframe 内 prefers-color-scheme 的取值 */
@@ -35,19 +43,12 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         color-scheme: dark;
       }
     </style>
-    <script
-      define:vars={{
-        repo: giscus.repo,
-        repoId: giscus.repoId,
-        category: giscus.category,
-        categoryId: giscus.categoryId,
-        themeUrl,
-        lang,
-      }}
-    >
+    <script>
       function loadGiscus() {
         const container = document.getElementById('giscus-container')
         if (!container || container.dataset.loaded === 'true') return
+        const { repo, repoId, category, categoryId, theme, lang } = container.dataset
+        if (!repo || !repoId || !categoryId) return
         container.dataset.loaded = 'true'
         const script = document.createElement('script')
         script.src = 'https://giscus.app/client.js'
@@ -55,21 +56,21 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
         script.crossOrigin = 'anonymous'
         script.setAttribute('data-repo', repo)
         script.setAttribute('data-repo-id', repoId)
-        script.setAttribute('data-category', category)
+        script.setAttribute('data-category', category ?? '')
         script.setAttribute('data-category-id', categoryId)
         script.setAttribute('data-mapping', 'pathname')
         script.setAttribute('data-strict', '0')
         script.setAttribute('data-reactions-enabled', '1')
         script.setAttribute('data-emit-metadata', '0')
         script.setAttribute('data-input-position', 'top')
-        script.setAttribute('data-lang', lang)
+        script.setAttribute('data-lang', lang ?? 'en')
         script.setAttribute('data-loading', 'lazy')
-        script.setAttribute('data-theme', themeUrl)
+        script.setAttribute('data-theme', theme ?? '')
         container.appendChild(script)
       }
 
       document.addEventListener('astro:page-load', loadGiscus)
       loadGiscus()
     </script>
-  )
-}
+  </>
+)}
