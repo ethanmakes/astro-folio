@@ -20,13 +20,15 @@ export function rehypeLink(options = {}) {
         parent.children[index] = node
         const icon = h('i', { class: 'iconfont icon-external-link' })
         parent.children.splice(index + 1, 0, icon)
-      } else if (
-        base &&
-        href.startsWith('/') &&
-        href !== base &&
-        !href.startsWith(`${base}/`)
-      ) {
-        node.properties = { ...node.properties, href: `${base}${href}` }
+      } else if (href.startsWith('/')) {
+        const [rawPath, rest = ''] = href.split(/(?=[?#])/)
+        const hasExt = /\.[a-z0-9]+$/i.test(rawPath)
+        const withSlash = rawPath.endsWith('/') || hasExt ? rawPath : `${rawPath}/`
+        const prefixed =
+          base && withSlash !== `${base}/` && !withSlash.startsWith(`${base}/`)
+            ? `${base}${withSlash}`
+            : withSlash
+        node.properties = { ...node.properties, href: `${prefixed}${rest}` }
         parent.children[index] = node
       }
     })

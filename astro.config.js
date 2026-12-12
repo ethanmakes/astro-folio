@@ -37,14 +37,13 @@ const BASE = siteUrl.pathname.replace(/\/+$/, '') || '/'
 // 当前语言的词典（site.lang 缺省时默认 en；非法值已被上面的 Zod 校验拦截）。
 // 脚注标签、剧透提示等 markdown 层文案从这里取。
 const lang = siteConfig.lang === 'zh-CN' ? 'zh-CN' : 'en'
-const dict = JSON.parse(
-  readFileSync(new URL(`./src/i18n/${lang}.json`, import.meta.url), 'utf-8'),
-)
+const dict = JSON.parse(readFileSync(new URL(`./src/i18n/${lang}.json`, import.meta.url), 'utf-8'))
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE_ORIGIN,
   base: BASE,
+  trailingSlash: 'always',
   // Astro 7 起默认 'jsx' 会吞掉行内空格，显式恢复 v4 的 true 行为
   compressHTML: true,
   integrations: [sitemap()],
