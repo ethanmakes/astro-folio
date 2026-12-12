@@ -416,7 +416,7 @@ import { t } from '@/i18n'
       if (results.length === 0) {
         resultsBox.innerHTML = stateWrap(
           'icon-ghost',
-          msg.noResults.replace('{keyword}', escapeHtml(keyword)),
+          msg.noResults.replace('{keyword}', () => escapeHtml(keyword)),
           msg.noResultsHint,
         )
         return
@@ -431,7 +431,7 @@ import { t } from '@/i18n'
           </a>`,
         )
         .join('')
-      resultsBox.innerHTML = `<div class="search-count">${msg.resultCount.replace('{count}', String(results.length))}</div>${items}`
+      resultsBox.innerHTML = `<div class="search-count">${msg.resultCount.replace('{count}', () => String(results.length))}</div>${items}`
       resultsBox.querySelectorAll('[data-search-result]').forEach((a, i) => {
         a.addEventListener('click', () => dlg.close())
         a.addEventListener('mouseenter', () => setActive(i))
