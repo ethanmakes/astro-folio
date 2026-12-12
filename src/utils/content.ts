@@ -57,13 +57,14 @@ export async function getAllPostsWordCount() {
   return wordCount
 }
 
-// 转换为 URL 安全的 slug，删除点，空格转为短横线，大写转为小写
+// 转换为 URL 安全的 slug：保留 # / + 语义（# → sharp，+ → plus），去点、空白与 URL 保留符转短横线、小写
 export function slugify(text: string) {
-  // 在原有规则（去点、空白转横线、小写）之上，把 URL 保留字符（/ ? # & + \）
-  // 也归一为横线，避免 C#、CI/CD 这类标签生成坏链接；首尾横线去掉。
   return text
+    .replace(/#/g, '-sharp')
+    .replace(/\+/g, '-plus')
     .replace(/\./g, '')
-    .replace(/[\s/?#&+\\]+/g, '-')
+    .replace(/[\s/?&\\]+/g, '-')
+    .replace(/-+/g, '-')
     .replace(/^-+|-+$/g, '')
     .toLowerCase()
 }
@@ -76,6 +77,9 @@ export async function getAllCategories() {
     (acc, cur) => {
       if (cur.data.category) {
         const slug = slugify(cur.data.category)
+        if (!slug) {
+          throw new Error(`分类「${cur.data.category}」生成的 slug 为空（文章：${cur.id}）`)
+        }
         const index = acc.findIndex((category) => category.slug === slug)
         if (index === -1) {
           acc.push({
@@ -84,6 +88,11 @@ export async function getAllCategories() {
             count: 1,
           })
         } else {
+          if (acc[index].name !== cur.data.category) {
+            throw new Error(
+              `分类 slug 冲突：「${acc[index].name}」与「${cur.data.category}」均生成了 "${slug}"（文章：${cur.id}）`,
+            )
+          }
           acc[index].count += 1
         }
       }
@@ -103,7 +112,10 @@ export async function getAllTags() {
     (acc, cur) => {
       cur.data.tags.forEach((tag) => {
         const slug = slugify(tag)
-        const index = acc.findIndex((tag) => tag.slug === slug)
+        if (!slug) {
+          throw new Error(`标签「${tag}」生成的 slug 为空（文章：${cur.id}）`)
+        }
+        const index = acc.findIndex((t) => t.slug === slug)
         if (index === -1) {
           acc.push({
             slug,
@@ -111,6 +123,11 @@ export async function getAllTags() {
             count: 1,
           })
         } else {
+          if (acc[index].name !== tag) {
+            throw new Error(
+              `标签 slug 冲突：「${acc[index].name}」与「${tag}」均生成了 "${slug}"（文章：${cur.id}）`,
+            )
+          }
           acc[index].count += 1
         }
       })
