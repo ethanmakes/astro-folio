@@ -29,13 +29,7 @@ const enabled = comments.enable && giscus.repo && giscus.repoId && giscus.catego
       />
     </section>
     <style is:global>
-      /* 把站点明暗传给评论 iframe：color-scheme 决定 iframe 内 prefers-color-scheme 的取值 */
-      html[data-theme='light'] {
-        color-scheme: light;
-      }
-      html[data-theme='dark'] {
-        color-scheme: dark;
-      }
+      /* html 的 color-scheme 已在 global.css 全站统一设置，这里补充 iframe 自身 */
       html[data-theme='light'] .giscus-frame {
         color-scheme: light;
       }

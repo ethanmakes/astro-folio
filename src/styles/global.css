@@ -89,6 +89,15 @@ html {
   scroll-padding-top: 64px;
 }
 
+/* 全站同步原生控件与滚动条配色，同时决定评论 iframe 内 prefers-color-scheme 的取值 */
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 html.gray {
   filter: grayscale(1);
 }
